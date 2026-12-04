@@ -1,4 +1,39 @@
-import { useId, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+
+const FOCUS_RING =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
+
+/**
+ * Height the body may take before the card offers to expand. Twelve rem is
+ * about eight lines at this leading: enough for a lead paragraph and a couple
+ * of fields, short enough that no record sets the height of its whole row.
+ */
+const COLLAPSED_BODY_CLASS = "max-h-48 overflow-hidden";
+
+/** Whether the surrounding card is currently expanded. */
+const CardBodyContext = createContext(false);
+
+/**
+ * Lead paragraph of a card.
+ *
+ * Clamped to three lines while the card is collapsed and shown in full once it
+ * is expanded, so a fifteen-line description reads as a summary first. Each
+ * card decides where its description goes, which keeps the badge or the field
+ * that belongs above it in place.
+ */
+export const CardDescription = ({ children }: { children: ReactNode }) => {
+  const expanded = useContext(CardBodyContext);
+
+  return <p className={expanded ? undefined : "line-clamp-3"}>{children}</p>;
+};
 
 interface DashboardItemCardProps {
   title: string;
@@ -17,6 +52,39 @@ export const DashboardItemCard = ({
   canDelete = true,
   footer,
 }: DashboardItemCardProps) => {
+  const bodyId = useId();
+  const clipRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [isClipped, setIsClipped] = useState(false);
+
+  useLayoutEffect(() => {
+    const clip = clipRef.current;
+    const content = contentRef.current;
+
+    // An expanded body is its own full height, so measuring it would always
+    // report that it fits and would drop the control that collapses it again.
+    // Keep the last reading taken while it was collapsed.
+    if (!clip || !content || expanded) {
+      return;
+    }
+
+    const measure = () => setIsClipped(content.offsetHeight > clip.clientHeight + 1);
+
+    measure();
+
+    if (typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    // The content keeps its natural height inside the clipped box, so its own
+    // resizes are what tell us whether anything is still hidden.
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+
+    return () => observer.disconnect();
+  }, [expanded]);
+
   return (
     <article className="flex h-full min-w-0 flex-col rounded-[1.5rem] [overflow-wrap:anywhere] border border-[color:var(--color-border)] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="mb-3 flex items-start justify-between gap-4">
@@ -26,9 +94,38 @@ export const DashboardItemCard = ({
         {canDelete ? <DeleteIconButton label={deleteLabel} onClick={onDelete} /> : null}
       </div>
 
-      <div className="space-y-3 text-sm leading-6 text-[color:var(--color-text-muted)]">
-        {children}
-      </div>
+      <CardBodyContext.Provider value={expanded}>
+        <div className="relative">
+          <div id={bodyId} ref={clipRef} className={expanded ? undefined : COLLAPSED_BODY_CLASS}>
+            <div
+              ref={contentRef}
+              className="space-y-3 text-sm leading-6 text-[color:var(--color-text-muted)]"
+            >
+              {children}
+            </div>
+          </div>
+
+          {isClipped && !expanded ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent"
+            />
+          ) : null}
+        </div>
+      </CardBodyContext.Provider>
+
+      {isClipped ? (
+        <button
+          type="button"
+          onClick={() => setExpanded((current) => !current)}
+          aria-expanded={expanded}
+          aria-controls={bodyId}
+          aria-label={`${expanded ? "Ver menos" : "Ver más"} de ${title}`}
+          className={`mt-3 inline-flex min-h-11 w-fit items-center rounded-full px-3 text-sm font-semibold text-[color:var(--color-brand)] transition hover:bg-[var(--color-surface-muted)] ${FOCUS_RING}`}
+        >
+          {expanded ? "Ver menos" : "Ver más"}
+        </button>
+      ) : null}
 
       {footer ? <div className="mt-auto flex flex-wrap gap-2 pt-4">{footer}</div> : null}
     </article>

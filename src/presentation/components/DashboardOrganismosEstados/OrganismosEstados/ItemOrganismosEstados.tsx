@@ -1,5 +1,5 @@
 import { OrganismoEstado } from "../../../../core/entities/organismosEstado.entity";
-import { DashboardItemCard } from "../../internal-shell";
+import { CardDescription, DashboardItemCard } from "../../internal-shell";
 
 interface Props {
   organismo: OrganismoEstado;
@@ -19,7 +19,7 @@ export const ItemOrganismosEstados = ({ organismo, id, onDelete, canDelete = tru
       <p>
         <span className="font-semibold">Área:</span> {organismo.area}
       </p>
-      <p>{organismo.descripcion}</p>
+      <CardDescription>{organismo.descripcion}</CardDescription>
 
       <p>
         <span className="font-semibold">Programas:</span> {organismo.programas}
