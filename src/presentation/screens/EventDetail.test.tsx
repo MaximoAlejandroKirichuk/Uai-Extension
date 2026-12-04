@@ -11,6 +11,12 @@ vi.mock("../../hooks/useEventDetail", () => ({
   useEventDetail: (id: string | undefined) => useEventDetailMock(id),
 }));
 
+// The session slot of the shell reads the store and talks to Firebase Auth; it
+// has its own test and is not part of the event detail behaviour.
+vi.mock("../components/internal-shell/SessionSummary", () => ({
+  SessionSummary: () => <div>Resumen de sesión</div>,
+}));
+
 afterEach(cleanup);
 
 const renderDetail = () =>
@@ -152,5 +158,16 @@ describe("EventDetail", () => {
       "noreferrer"
     );
     expect(screen.queryByText("66f000000000000000000001")).not.toBeInTheDocument();
+  });
+
+  it("returns to the events module of the portal", () => {
+    useEventDetailMock.mockReturnValue({ event: null, loading: true, error: null, notFound: false });
+
+    renderDetail();
+
+    expect(screen.getByRole("link", { name: /volver a eventos/i })).toHaveAttribute(
+      "href",
+      "/Home/eventos"
+    );
   });
 });

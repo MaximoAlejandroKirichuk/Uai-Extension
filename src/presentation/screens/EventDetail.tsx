@@ -2,6 +2,10 @@ import { Link, useParams } from "react-router-dom";
 import type { ReactNode } from "react";
 import { useEventDetail } from "../../hooks/useEventDetail";
 import { EmptyState, ErrorState, InternalPortalShell, LoadingState } from "../components/internal-shell";
+import { EVENTS_MODULE_SLUG, buildHomeModulePath } from "./homeModuleRoutes";
+
+const FOCUS_RING =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
 
 const formatValue = (value: string | null | undefined) => value || "No disponible";
 
@@ -18,7 +22,7 @@ const ExternalAction = ({ href, label }: { href: string; label: string }) => (
     href={href}
     target="_blank"
     rel="noreferrer"
-    className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-3 text-left text-[color:var(--color-text)] transition hover:border-[color:var(--color-brand)] focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+    className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius-surface-inner)] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-3 text-left text-[color:var(--color-text)] transition hover:border-[color:var(--color-brand)] focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
   >
     <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-[var(--color-surface)] text-sm text-[color:var(--color-brand)]">
       ↗
@@ -34,7 +38,7 @@ const ExternalAction = ({ href, label }: { href: string; label: string }) => (
 );
 
 const MetadataCard = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="min-w-0 rounded-2xl border border-[color:var(--color-border)] bg-[var(--color-surface)] p-4">
+  <div className="min-w-0 rounded-[var(--radius-surface-inner)] border border-[color:var(--color-border)] bg-[var(--color-surface)] p-4">
     <dt className="text-xs font-semibold uppercase tracking-wide text-[color:var(--color-text-muted)]">{label}</dt>
     <dd className="mt-2 break-words text-sm font-medium text-[color:var(--color-text)]">{children}</dd>
   </div>
@@ -60,10 +64,10 @@ export const EventDetail = () => {
       description="Permite consultar la información del evento en modo de solo lectura."
       navigation={
         <Link
-          to="/Home"
-          className="inline-flex rounded-full border border-[color:var(--color-border)] px-4 py-2 text-sm font-semibold text-[color:var(--color-text)] transition hover:bg-[var(--color-surface-muted)] focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+          to={buildHomeModulePath(EVENTS_MODULE_SLUG)}
+          className={`inline-flex min-h-11 items-center rounded-full border border-[color:var(--color-border)] px-4 text-sm font-semibold text-[color:var(--color-text)] transition hover:bg-[var(--color-surface-muted)] ${FOCUS_RING}`}
         >
-          Volver al portal
+          Volver a Eventos
         </Link>
       }
     >
@@ -80,7 +84,7 @@ export const EventDetail = () => {
           description="El evento seleccionado no existe o ya no está disponible."
         />
       ) : event ? (
-        <article className="min-w-0 overflow-hidden rounded-[2rem] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] shadow-sm">
+        <article className="min-w-0 overflow-hidden rounded-[var(--radius-surface)] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] shadow-sm">
           <header className="border-b border-[color:var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-7">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 space-y-3">
