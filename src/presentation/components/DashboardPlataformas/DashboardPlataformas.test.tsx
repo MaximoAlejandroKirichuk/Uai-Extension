@@ -99,7 +99,7 @@ describe("DashboardPlataformas", () => {
     render(<DashboardPlataformas />);
 
     expect(screen.getByRole("heading", { name: /dashboard de plataformas/i })).toBeInTheDocument();
-    expect(screen.getByText(/1 registros/i)).toBeInTheDocument();
+    expect(screen.getByText(/^1 registro$/)).toBeInTheDocument();
   });
 
   it("uses the shared realtime and delete hook contracts", () => {

@@ -3,6 +3,7 @@ export type { HomeModuleConfig } from "./ModuleNav";
 export { ModuleNav } from "./ModuleNav";
 export { SectionHeader } from "./SectionHeader";
 export { CARD_GRID_CLASS } from "./cardGrid";
+export { RecordCountChip } from "./RecordCountChip";
 export { EmptyState, ErrorState, LoadingState } from "./AsyncStates";
 export { DashboardItemCard, DeleteIconButton } from "./DashboardItemCard";
 export { ArcapRecordCard } from "./ArcapRecordCard";

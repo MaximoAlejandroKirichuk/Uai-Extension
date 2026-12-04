@@ -2,7 +2,13 @@ import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { useEvents } from "../../../hooks/useEvents";
 import type { ApiEvent } from "../../../core/entities/eventoEndeavor.entity";
-import { EmptyState, ErrorState, LoadingState, SectionHeader } from "../internal-shell";
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  RecordCountChip,
+  SectionHeader,
+} from "../internal-shell";
 
 const formatValue = (value: string | null | undefined) => value || "No disponible";
 
@@ -102,9 +108,7 @@ export const DashboardEventos = () => {
         title="Panel de eventos"
         description="Permite consultar los eventos disponibles en modo de solo lectura."
         actions={
-          <div className="rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]">
-            {events.length} {events.length === 1 ? "evento" : "eventos"}
-          </div>
+          <RecordCountChip total={events.length} noun={["evento", "eventos"]} />
         }
       />
 

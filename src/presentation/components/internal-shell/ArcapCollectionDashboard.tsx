@@ -4,6 +4,7 @@ import type { ArcapTraceable } from "../../../core/entities/arcap.entity";
 import { useRealtimeList } from "../../../hooks/useRealtimeList";
 import { EmptyState, ErrorState, LoadingState } from "./AsyncStates";
 import { CARD_GRID_CLASS } from "./cardGrid";
+import { RecordCountChip } from "./RecordCountChip";
 import { SectionHeader } from "./SectionHeader";
 
 type ArcapRecord = ArcapTraceable & { nombre: string };
@@ -83,9 +84,7 @@ export const ArcapCollectionDashboard = <T extends ArcapRecord>({
         title={title}
         description={description}
         actions={
-          <div className="rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]">
-            {vigentes.length} registros
-          </div>
+          <RecordCountChip total={vigentes.length} visible={filtrados.length} />
         }
       />
 

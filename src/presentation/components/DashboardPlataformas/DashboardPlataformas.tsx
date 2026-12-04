@@ -15,6 +15,7 @@ import {
   EmptyState,
   ErrorState,
   LoadingState,
+  RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
 import { ConfirmAction } from "../confirmation";
@@ -73,9 +74,7 @@ export const DashboardPlataformas = ({ canWrite = true }: DashboardPlataformasPr
         title="Dashboard de Plataformas"
         description="Revise el conjunto de datos de Plataformas actual, filtre por nombre y use la confirmación para las eliminaciones."
         actions={
-          <div className="rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]">
-            {plataformas?.length ?? 0} registros
-          </div>
+          <RecordCountChip total={plataformas?.length ?? 0} visible={plataformasFiltradas.length} />
         }
       />
 

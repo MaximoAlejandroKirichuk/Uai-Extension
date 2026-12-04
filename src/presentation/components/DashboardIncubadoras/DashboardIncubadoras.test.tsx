@@ -100,7 +100,7 @@ describe("DashboardIncubadoras", () => {
     render(<DashboardIncubadoras />);
 
     expect(screen.getByRole("heading", { name: /dashboard de incubadoras/i })).toBeInTheDocument();
-    expect(screen.getByText(/1 registros/i)).toBeInTheDocument();
+    expect(screen.getByText(/^1 registro$/)).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: /incubadora prueba/i })).toBeInTheDocument();
   });

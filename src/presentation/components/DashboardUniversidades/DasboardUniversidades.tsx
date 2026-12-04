@@ -15,6 +15,7 @@ import {
   EmptyState,
   ErrorState,
   LoadingState,
+  RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
 import { ConfirmAction } from "../confirmation";
@@ -74,9 +75,7 @@ export const DashboardUniversidades = ({ canWrite = true }: DashboardUniversidad
         title="Panel de universidades"
         description="Revise el conjunto de datos de universidades actual, refine la lista con filtros y use la confirmación para las eliminaciones."
         actions={
-          <div className="rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]">
-            {universidades?.length ?? 0} registros
-          </div>
+          <RecordCountChip total={universidades?.length ?? 0} visible={universidadesFiltradas.length} />
         }
       />
 

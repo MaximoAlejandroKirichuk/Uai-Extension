@@ -12,6 +12,7 @@ import {
   EmptyState,
   ErrorState,
   LoadingState,
+  RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
 
@@ -97,9 +98,7 @@ export const DashboardIncubadoras = () => {
         title="Dashboard de Incubadoras"
         description="Revise el conjunto de datos de incubadoras actual y filtre por nombre o provincia sin cambiar el formato tabular."
         actions={
-          <div className="rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]">
-            {incubadoras?.length ?? 0} registros
-          </div>
+          <RecordCountChip total={incubadoras?.length ?? 0} visible={incubadorasFiltradas.length} />
         }
       />
 

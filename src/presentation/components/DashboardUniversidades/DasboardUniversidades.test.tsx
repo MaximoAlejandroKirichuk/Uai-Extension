@@ -80,7 +80,45 @@ describe("DashboardUniversidades", () => {
     render(<DashboardUniversidades />);
 
     expect(screen.getByRole("heading", { name: /panel de universidades/i })).toBeInTheDocument();
-    expect(screen.getByText(/1 registros/i)).toBeInTheDocument();
+    expect(screen.getByText(/^1 registro$/)).toBeInTheDocument();
+  });
+
+  it("reports how many records the active search left on screen", async () => {
+    const user = userEvent.setup();
+
+    mockState.universidades.universidades = [
+      { id: "uni-1", nombre: "Universidad de Prueba", descripcion: "Descripción de prueba" },
+      { id: "uni-2", nombre: "Instituto Austral", descripcion: "Otra descripción" },
+    ];
+
+    render(<DashboardUniversidades />);
+
+    expect(screen.getByText("2 registros")).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText(/buscar por nombre/i), "austral");
+
+    expect(screen.getByText("1 de 2 registros")).toBeInTheDocument();
+    expect(screen.queryByText("2 registros")).not.toBeInTheDocument();
+    expect(screen.queryByText("Universidad de Prueba")).not.toBeInTheDocument();
+  });
+
+  it("reports the total again once the search is cleared", async () => {
+    const user = userEvent.setup();
+
+    mockState.universidades.universidades = [
+      { id: "uni-1", nombre: "Universidad de Prueba", descripcion: "Descripción de prueba" },
+      { id: "uni-2", nombre: "Instituto Austral", descripcion: "Otra descripción" },
+    ];
+
+    render(<DashboardUniversidades />);
+
+    const search = screen.getByLabelText(/buscar por nombre/i);
+
+    await user.type(search, "austral");
+    expect(screen.getByText("1 de 2 registros")).toBeInTheDocument();
+
+    await user.clear(search);
+    expect(screen.getByText("2 registros")).toBeInTheDocument();
   });
 
   it("uses the shared realtime and delete hook contracts", () => {

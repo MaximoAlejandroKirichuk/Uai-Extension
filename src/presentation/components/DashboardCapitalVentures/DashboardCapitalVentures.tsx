@@ -15,6 +15,7 @@ import {
   EmptyState,
   ErrorState,
   LoadingState,
+  RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
 import { ConfirmAction } from "../confirmation";
@@ -83,9 +84,7 @@ export const DashboardCapitalVentures = ({ canWrite = true }: DashboardCapitalVe
         title="Dashboard de Capital Ventures"
         description="Revise el conjunto de datos de Capital Ventures actual, filtre por nombre y use la confirmación para las eliminaciones."
         actions={
-          <div className="rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]">
-            {vigentes.length} registros
-          </div>
+          <RecordCountChip total={vigentes.length} visible={filtrados.length} />
         }
       />
 

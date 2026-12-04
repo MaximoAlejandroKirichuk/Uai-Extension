@@ -91,7 +91,7 @@ describe("DashboardCrowfunding", () => {
     render(<DashboardCrowfunding />);
 
     expect(screen.getByRole("heading", { name: /dashboard de proyectos crowfunding/i })).toBeInTheDocument();
-    expect(screen.getByText(/1 registros/i)).toBeInTheDocument();
+    expect(screen.getByText(/^1 registro$/)).toBeInTheDocument();
   });
 
   it("uses the shared realtime and delete hook contracts", () => {
