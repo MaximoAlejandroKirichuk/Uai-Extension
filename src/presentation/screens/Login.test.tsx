@@ -109,4 +109,27 @@ describe("Login", () => {
     expect(screen.getByRole("button", { name: /login/i })).toBeDisabled();
     expect(screen.getByRole("alert")).toHaveTextContent(/acceso invitado/i);
   });
+
+  it("associates the credential labels and offers autofill", () => {
+    render(<Login />);
+
+    const email = screen.getByLabelText("Email");
+    const password = screen.getByLabelText("Password");
+
+    expect(email).toHaveAttribute("type", "email");
+    expect(email).toHaveAttribute("autocomplete", "email");
+    expect(password).toHaveAttribute("type", "password");
+    expect(password).toHaveAttribute("autocomplete", "current-password");
+  });
+
+  it("keeps the inputs and actions at the minimum touch size", () => {
+    render(<Login />);
+
+    expect(screen.getByLabelText("Email").className).toContain("min-h-11");
+    expect(screen.getByLabelText("Password").className).toContain("min-h-11");
+    expect(screen.getByRole("button", { name: /login/i }).className).toContain("min-h-11");
+    expect(
+      screen.getByRole("button", { name: /continuar como invitado/i }).className,
+    ).toContain("min-h-11");
+  });
 });

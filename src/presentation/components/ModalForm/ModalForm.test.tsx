@@ -196,4 +196,26 @@ describe("ModalForm", () => {
 
     expect(submitButton).toHaveFocus();
   });
+
+  it("moves the focus to the first invalid field when the validation fails", () => {
+    render(
+      <ModalForm
+        title="Guardar registro"
+        isOpen
+        message={null}
+        onClose={vi.fn()}
+        onSubmit={vi.fn()}
+      >
+        <input aria-label="Nombre" />
+        <input aria-label="Contacto" required />
+        <input aria-label="Región" required />
+      </ModalForm>,
+    );
+
+    const form = screen.getByRole("button", { name: /guardar/i }).closest("form");
+
+    expect(form).not.toBeNull();
+    expect((form as HTMLFormElement).checkValidity()).toBe(false);
+    expect(screen.getByLabelText("Contacto")).toHaveFocus();
+  });
 });
