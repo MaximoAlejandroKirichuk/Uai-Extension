@@ -23,6 +23,18 @@ describe("DeleteIconButton", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("draws the delete icon instead of an emoji glyph", () => {
+    render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
+
+    const button = screen.getByRole("button", { name: /eliminar registro/i });
+    const icon = button.querySelector("svg");
+
+    expect(icon).not.toBeNull();
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(icon).toHaveAttribute("stroke", "currentColor");
+    expect(button).toHaveTextContent("");
+  });
+
   it("hides the delete affordance when deletion is not allowed", () => {
     render(
       <DashboardItemCard

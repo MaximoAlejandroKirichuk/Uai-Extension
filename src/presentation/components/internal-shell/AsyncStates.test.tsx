@@ -17,6 +17,18 @@ describe("AsyncStates", () => {
     expect(screen.getByText(/no hay nada para mostrar/i)).toBeInTheDocument();
   });
 
+  it("EmptyState draws an icon instead of a text glyph", () => {
+    const { container } = render(
+      <EmptyState title="Sin registros" description="No hay nada para mostrar." />
+    );
+
+    const icon = container.querySelector("svg");
+
+    expect(icon).not.toBeNull();
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByText("•")).not.toBeInTheDocument();
+  });
+
   it("ErrorState renders Spanish error copy without a stack trace", () => {
     render(<ErrorState title="Error de conexión" description="Intente más tarde." />);
     expect(screen.getByRole("heading", { name: /error de conexión/i })).toBeInTheDocument();

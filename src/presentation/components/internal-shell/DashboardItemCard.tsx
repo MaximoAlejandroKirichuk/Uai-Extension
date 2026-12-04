@@ -35,6 +35,31 @@ export const DashboardItemCard = ({
   );
 };
 
+/**
+ * Drawn here rather than taken from an emoji font: a glyph renders as a
+ * different picture on every operating system, and the institutional tone
+ * cannot depend on which one the reader is using. `currentColor` keeps the
+ * icon in step with the button, which inverts its colours on hover.
+ */
+const TrashIcon = () => (
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-5 w-5"
+  >
+    <path d="M4 7h16" />
+    <path d="M10 4h4a1 1 0 0 1 1 1v2H9V5a1 1 0 0 1 1-1Z" />
+    <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+    <path d="M10 11v6M14 11v6" />
+  </svg>
+);
+
 interface DeleteIconButtonProps {
   label: string;
   onClick: () => void;
@@ -52,7 +77,7 @@ export const DeleteIconButton = ({ label, onClick }: DeleteIconButtonProps) => {
         aria-label={label}
         aria-describedby={descriptionId}
       >
-        <span aria-hidden="true">🗑️</span>
+        <TrashIcon />
       </button>
       <span
         id={descriptionId}
