@@ -1,36 +1,65 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { ModuleNav, type HomeModuleConfig } from "./ModuleNav";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, describe, expect, it } from "vitest";
+import { ModuleNav, type ModuleNavItem } from "./ModuleNav";
 
 afterEach(cleanup);
 
-const MODULES: HomeModuleConfig[] = [
-  { key: "a", label: "Módulo A", render: () => <div>A</div> },
-  { key: "b", label: "Módulo B", render: () => <div>B</div> },
-  { key: "c", label: "Módulo C", render: () => <div>C</div> },
+const MODULES: ModuleNavItem[] = [
+  { slug: "modulo-a", label: "Módulo A" },
+  { slug: "modulo-b", label: "Módulo B" },
+  { slug: "modulo-c", label: "Módulo C" },
 ];
 
+const renderNav = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <ModuleNav modules={MODULES} basePath="/Home" />
+    </MemoryRouter>
+  );
+
 describe("ModuleNav", () => {
-  it("renders metadata-driven navigation with current modules only", () => {
-    render(<ModuleNav modules={MODULES} activeKey="a" onChange={vi.fn()} />);
+  it("renders every module as an addressable link", () => {
+    renderNav("/Home/modulo-a");
+
     expect(screen.getByRole("navigation", { name: /módulos internos/i })).toBeInTheDocument();
-    expect(screen.getAllByRole("button")).toHaveLength(MODULES.length);
-    expect(screen.getByRole("button", { name: /módulo a/i })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByRole("link")).toHaveLength(MODULES.length);
+    expect(screen.getByRole("link", { name: /módulo b/i })).toHaveAttribute(
+      "href",
+      "/Home/modulo-b"
+    );
   });
 
-  it("notifies selection changes so all modules remain reachable", async () => {
-    const user = userEvent.setup();
-    const onChange = vi.fn();
-    render(<ModuleNav modules={MODULES} activeKey="a" onChange={onChange} />);
-    await user.click(screen.getByRole("button", { name: /módulo b/i }));
-    expect(onChange).toHaveBeenCalledWith("b");
+  it("marks only the module of the current route as current", () => {
+    renderNav("/Home/modulo-b");
+
+    expect(screen.getByRole("link", { name: /módulo b/i })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(screen.getByRole("link", { name: /módulo a/i })).not.toHaveAttribute("aria-current");
   });
 
-  it("uses responsive grid classes for mobile and desktop", () => {
-    const { container } = render(<ModuleNav modules={MODULES} activeKey="a" onChange={vi.fn()} />);
-    const grid = container.firstChild?.firstChild as HTMLElement | undefined;
-    expect(grid?.className).toContain("md:grid-cols-2");
-    expect(grid?.className).toContain("xl:grid-cols-4");
+  it("drops the repeated module eyebrow", () => {
+    renderNav("/Home/modulo-a");
+
+    expect(screen.queryByText(/^Módulo$/)).not.toBeInTheDocument();
+  });
+
+  it("is a touch strip on small viewports and a side column from lg", () => {
+    const { container } = renderNav("/Home/modulo-a");
+    const list = container.querySelector("ul");
+
+    expect(list?.className).toContain("overflow-x-auto");
+    expect(list?.className).toContain("lg:flex-col");
+    expect(list?.className).toContain("lg:overflow-visible");
+  });
+
+  it("paints the current module with the brand color", () => {
+    renderNav("/Home/modulo-a");
+
+    expect(screen.getByRole("link", { name: /módulo a/i }).className).toContain(
+      "bg-[var(--color-brand)]"
+    );
   });
 });

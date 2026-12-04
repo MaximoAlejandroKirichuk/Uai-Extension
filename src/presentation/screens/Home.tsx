@@ -1,112 +1,15 @@
-import { useState, type ReactNode } from "react";
-import { DashboardUniversidades } from "../components/DashboardUniversidades/DasboardUniversidades";
-import { ButtonAdd } from "../components/ButtonAdd/ButtonAdd";
-import { DashboardCrowfunding } from "../components/DashboardCrowfunding/DashboardCrowfunding";
-import { ButtonAddCrowfunding } from "../components/ButtonAddCrowfunding/ButtonAddCrowfunding";
-import { DashboardCapitalVentures } from "../components/DashboardCapitalVentures/DashboardCapitalVentures";
-import { ButtonAddCapitalVentures } from "../components/ButtonAddCV/ButtonAddCapitalVenture";
-import { DashboardPlataformas } from "../components/DashboardPlataformas/DashboardPlataformas";
-import { ButtonAddPlataformas } from "../components/ButtonAddPlataformas/ButtonAddPlataformas";
-import { DashboardOrganismos } from "../components/DashboardOrganismosEstados/DasboardOrganismosEstados";
-import { ButtonAddOrganismoEstado } from "../components/ButtonAddOrganismos/ButtonAddOrganismos";
-import { DashboardIncubadoras } from "../components/DashboardIncubadoras/DashboardIncubadoras";
-import { DashboardEventos } from "../components/DashboardEventos/DashboardEventos";
-import { DashboardFondosPrivateEquity } from "../components/DashboardFondosPrivateEquity/DashboardFondosPrivateEquity";
-import { DashboardProveedoresServicios } from "../components/DashboardProveedoresServicios/DashboardProveedoresServicios";
-import { DashboardApoyoEmprendedor } from "../components/DashboardApoyoEmprendedor/DashboardApoyoEmprendedor";
-import {
-  InternalPortalShell,
-  ModuleNav,
-  type HomeModuleConfig,
-} from "../components/internal-shell";
+import { Navigate, useParams } from "react-router-dom";
+import { InternalPortalShell, ModuleNav } from "../components/internal-shell";
 import { useAppSelector } from "../../hooks/hooks";
 import type { RootState } from "../../store/store";
 import { resolveCanWrite } from "../../core/entities/session-access";
-
-type WritableHomeModuleConfig = Omit<HomeModuleConfig, "render"> & {
-  render: (canWrite: boolean) => ReactNode;
-};
-
-const HOME_MODULES: WritableHomeModuleConfig[] = [
-  {
-    key: "universidades",
-    label: "Universidades",
-    render: (canWrite) => (
-      <>
-        <DashboardUniversidades canWrite={canWrite} />
-        <ButtonAdd canWrite={canWrite} />
-      </>
-    ),
-  },
-  {
-    key: "crowfunding",
-    label: "Financiamiento colectivo",
-    render: (canWrite) => (
-      <>
-        <DashboardCrowfunding canWrite={canWrite} />
-        <ButtonAddCrowfunding canWrite={canWrite} />
-      </>
-    ),
-  },
-  {
-    key: "capitalVentures",
-    label: "Capital de riesgo",
-    render: (canWrite) => (
-      <>
-        <DashboardCapitalVentures canWrite={canWrite} />
-        <ButtonAddCapitalVentures canWrite={canWrite} />
-      </>
-    ),
-  },
-  {
-    key: "Plataformas",
-    label: "Plataformas",
-    render: (canWrite) => (
-      <>
-        <DashboardPlataformas canWrite={canWrite} />
-        <ButtonAddPlataformas canWrite={canWrite} />
-      </>
-    ),
-  },
-  {
-    key: "Organismos estados",
-    label: "Organismos estatales",
-    render: (canWrite) => (
-      <>
-        <DashboardOrganismos canWrite={canWrite} />
-        <ButtonAddOrganismoEstado canWrite={canWrite} />
-      </>
-    ),
-  },
-  {
-    key: "fondosPrivateEquity",
-    label: "Private equity y otros vehiculos",
-    render: () => <DashboardFondosPrivateEquity />,
-  },
-  {
-    key: "apoyoEmprendedor",
-    label: "Apoyo al emprendedor",
-    render: () => <DashboardApoyoEmprendedor />,
-  },
-  {
-    key: "proveedoresServicios",
-    label: "Proveedores de servicios",
-    render: () => <DashboardProveedoresServicios />,
-  },
-  {
-    key: "Incubadoras",
-    label: "Incubadoras",
-    render: () => <DashboardIncubadoras />,
-  },
-  {
-    key: "eventos",
-    label: "Eventos",
-    render: () => <DashboardEventos />,
-  },
-];
+import { HOME_BASE_PATH } from "./homeModuleRoutes";
+import { DEFAULT_HOME_MODULE_PATH, HOME_MODULES, findHomeModule } from "./homeModules";
 
 export const Home = () => {
-  const [active, setActive] = useState(HOME_MODULES[0].key);
+  // The active module is a route param, so a module can be opened directly,
+  // reloaded and reached with the browser history.
+  const { moduleSlug } = useParams<{ moduleSlug: string }>();
   // Derive write capability from the session user, preferring the centralized
   // demo-email guard so the readonly demo account stays readonly even when the
   // Firebase custom claim is missing or stale.
@@ -116,21 +19,25 @@ export const Home = () => {
     : false;
   const isReadOnlySession = !canWrite;
 
-  const activeModule = HOME_MODULES.find((module) => module.key === active) ?? HOME_MODULES[0];
+  const activeModule = findHomeModule(moduleSlug);
+
+  if (!activeModule) {
+    // Both `/Home` and an unknown slug land on the first module, replacing the
+    // entry so the back button does not bounce against the redirect.
+    return <Navigate to={DEFAULT_HOME_MODULE_PATH} replace />;
+  }
 
   return (
     <InternalPortalShell
       title="Portal interno institucional"
-      description="Seleccione un módulo para trabajar con las superficies internas actuales y conservar los patrones de acceso existentes."
-      navigation={
-        <ModuleNav modules={HOME_MODULES} activeKey={activeModule.key} onChange={setActive} />
-      }
+      description="Seleccione un módulo para trabajar con las superficies internas actuales."
+      navigation={<ModuleNav modules={HOME_MODULES} basePath={HOME_BASE_PATH} />}
     >
       <div className="space-y-6">
         {isReadOnlySession ? (
           <section
             aria-label="Contexto de acceso de solo lectura"
-            className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            className="rounded-[var(--radius-surface-inner)] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
           >
             <p className="font-semibold">
               {user?.isAnonymous ? "Acceso invitado de solo lectura" : "Acceso de solo lectura"}

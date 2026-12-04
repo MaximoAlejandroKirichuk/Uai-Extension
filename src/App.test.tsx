@@ -124,4 +124,63 @@ describe("App routing", () => {
     expect(screen.getByText("Login route")).toBeInTheDocument();
     expect(screen.queryByText("Event detail route")).not.toBeInTheDocument();
   });
+
+  it("renders the guarded module route so a module can be opened directly", () => {
+    useSelectorMock.mockReturnValue({
+      value: {
+        user: {
+          emailUser: "staff@uai.edu.ar",
+          token: "token",
+          localId: "uid",
+          readonly: false,
+          canWrite: true,
+        },
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/Home/financiamiento-colectivo"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Home route")).toBeInTheDocument();
+    expect(screen.queryByText("Event detail route")).not.toBeInTheDocument();
+  });
+
+  it("keeps the event detail route ahead of the module route", () => {
+    useSelectorMock.mockReturnValue({
+      value: {
+        user: {
+          emailUser: "staff@uai.edu.ar",
+          token: "token",
+          localId: "uid",
+          readonly: false,
+          canWrite: true,
+        },
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/Home/eventos/66f000000000000000000002"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Event detail route")).toBeInTheDocument();
+    expect(screen.queryByText("Home route")).not.toBeInTheDocument();
+  });
+
+  it("redirects unauthenticated users from a module route to Login", () => {
+    useSelectorMock.mockReturnValue({ value: { user: null } });
+
+    render(
+      <MemoryRouter initialEntries={["/Home/universidades"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Login route")).toBeInTheDocument();
+    expect(screen.queryByText("Home route")).not.toBeInTheDocument();
+  });
 });
