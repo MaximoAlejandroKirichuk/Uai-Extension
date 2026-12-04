@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./ButtonAdd.css";
+import { FloatingAddButton } from "./FloatingAddButton";
 import { Universidad } from "../../../core/entities/universidad.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
@@ -77,7 +77,7 @@ export const ButtonAdd = ({ canWrite = true }: ButtonAddProps) => {
           x: ""
         }
       });
-      showMessage({ type: "success", text: "¡Guardado con éxito!" });
+      showMessage({ type: "error", text: "Error al guardar los datos." });
     } catch (error) {
       console.error("Error al guardar:", error);
       showMessage({ type: "error", text: "Error al guardar los datos." });
@@ -102,14 +102,7 @@ export const ButtonAdd = ({ canWrite = true }: ButtonAddProps) => {
 
   return (
     <>
-      <button
-        type="button"
-        className="floating-button"
-        onClick={handleOpen}
-        aria-label="Agregar universidad"
-      >
-        +
-      </button>
+      <FloatingAddButton label="Agregar universidad" onClick={handleOpen} />
       <ModalForm
         title="Agregar nueva universidad"
         isOpen={isOpen}

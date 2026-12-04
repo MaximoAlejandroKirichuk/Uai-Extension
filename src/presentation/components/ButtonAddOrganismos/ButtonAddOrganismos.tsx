@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../ButtonAdd/ButtonAdd.css";
+import { FloatingAddButton } from "../ButtonAdd/FloatingAddButton";
 import { OrganismoEstado } from "../../../core/entities/organismosEstado.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
@@ -90,14 +90,7 @@ export const ButtonAddOrganismoEstado = ({ canWrite = true }: ButtonAddOrganismo
 
   return (
     <>
-      <button
-        type="button"
-        className="floating-button"
-        onClick={handleOpen}
-        aria-label="Agregar organismo del Estado"
-      >
-        +
-      </button>
+      <FloatingAddButton label="Agregar organismo del Estado" onClick={handleOpen} />
 
       <ModalForm
         title="Agregar nuevo Organismo del Estado"

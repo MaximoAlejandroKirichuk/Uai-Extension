@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../ButtonAdd/ButtonAdd.css";
+import { FloatingAddButton } from "../ButtonAdd/FloatingAddButton";
 import { CapitalVentures } from "../../../core/entities/capitalVentures.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
@@ -88,14 +88,7 @@ export const ButtonAddCapitalVentures = ({ canWrite = true }: ButtonAddCapitalVe
 
   return (
     <>
-      <button
-        type="button"
-        className="floating-button"
-        onClick={handleOpen}
-        aria-label="Agregar capital de riesgo"
-      >
-        +
-      </button>
+      <FloatingAddButton label="Agregar capital de riesgo" onClick={handleOpen} />
       <ModalForm
         title="Agregar nuevo Capital Venture"
         isOpen={isOpen}
