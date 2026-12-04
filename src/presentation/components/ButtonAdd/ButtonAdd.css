@@ -8,8 +8,8 @@
     border: none;
     border-radius: 50%;
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    right: max(20px, env(safe-area-inset-right));
     width: 65px;
     height: 65px;
     font-size: 0;
@@ -35,6 +35,11 @@
 
   .floating-button::after {
     transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  /* While a dialog is open the rest of the page must not be reachable. */
+  body.has-open-dialog .floating-button {
+    display: none;
   }
 
   .modal-overlay {
