@@ -148,6 +148,8 @@
   }
 
   .modal :is(input, textarea, select) {
+    /* 16px keeps iOS Safari from zooming in when a control takes the focus. */
+    font-size: 1rem;
     padding: 10px;
     border-radius: 8px;
     border: 1px solid var(--color-input-border);
