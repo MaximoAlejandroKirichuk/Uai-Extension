@@ -97,7 +97,7 @@ export const ArcapCollectionDashboard = <T extends ArcapRecord>({
             <input
               type="text"
               placeholder={searchLabel}
-              className="w-full rounded-2xl border border-[color:var(--color-border)] bg-white px-4 py-3 text-sm text-[color:var(--color-text)] outline-none transition placeholder:text-[color:var(--color-text-muted)] focus:border-[color:var(--color-focus)] focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+              className="w-full rounded-2xl border border-[color:var(--color-input-border)] bg-white px-4 py-3 text-sm text-[color:var(--color-text)] outline-none transition placeholder:text-[color:var(--color-text-muted)] focus:border-[color:var(--color-focus)] focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
               value={busqueda}
               onChange={(event) => setBusqueda(event.target.value)}
             />
