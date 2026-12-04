@@ -13,3 +13,15 @@ describe("Brand design tokens", () => {
     expect(css).toContain("--color-danger:");
   });
 });
+
+describe("Shell layout primitives", () => {
+  it("exposes a single surface radius scale", () => {
+    expect(css).toContain("--radius-surface:");
+    expect(css).toContain("--radius-surface-inner:");
+  });
+
+  it("keeps the horizontal module strip scrollable without a visible scrollbar", () => {
+    expect(css).toContain(".scroll-strip");
+    expect(css).toContain("scrollbar-width: none");
+  });
+});

@@ -12,6 +12,12 @@
   --color-text-muted: #6f5960;
   --color-focus: #b94b64;
   --color-danger: #b42318;
+
+  /* Single surface radius scale. Shell-level surfaces use --radius-surface and
+     the cards nested inside them use --radius-surface-inner, so the portal no
+     longer mixes 2rem, 1.75rem and 1.5rem on the same screen. */
+  --radius-surface: 1.75rem;
+  --radius-surface-inner: 1.5rem;
 }
 
 /* Single declaration block so the 100vh fallback stays under the dvh value.
@@ -19,6 +25,17 @@
 .min-h-viewport {
   min-height: 100vh;
   min-height: 100dvh;
+}
+
+/* Horizontal module strip on small viewports: keep native touch scrolling
+   without a visible scrollbar eating vertical space above the content. */
+.scroll-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-strip::-webkit-scrollbar {
+  display: none;
 }
 
 html {
