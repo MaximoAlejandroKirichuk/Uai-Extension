@@ -1,4 +1,4 @@
-import { useId, useRef, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, type FormEvent, type ReactNode } from "react";
 import type { TimedMessage } from "../../../hooks/useTimedMessage";
 import { useDialog } from "../../../hooks/useDialog";
 
@@ -32,12 +32,45 @@ export const ModalForm = ({
 }: ModalFormProps) => {
   const titleId = useId();
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
   const { containerRef } = useDialog({
     open: isOpen,
     onDismiss: onClose,
     dismissible: !pending,
     initialFocus: bodyRef,
   });
+
+  useEffect(() => {
+    const form = formRef.current;
+
+    if (!isOpen || !form) {
+      return;
+    }
+
+    let handled = false;
+
+    // The browser fires `invalid` in document order, so the first event of the
+    // batch belongs to the first invalid control of the form.
+    const handleInvalid = (event: Event) => {
+      if (handled) {
+        return;
+      }
+
+      handled = true;
+      queueMicrotask(() => {
+        handled = false;
+      });
+
+      const control = event.target as HTMLElement | null;
+
+      control?.scrollIntoView?.({ block: "center" });
+      control?.focus?.();
+    };
+
+    form.addEventListener("invalid", handleInvalid, true);
+
+    return () => form.removeEventListener("invalid", handleInvalid, true);
+  }, [isOpen]);
 
   const handleClose = () => {
     if (!pending) {
@@ -75,7 +108,7 @@ export const ModalForm = ({
           </button>
         </header>
 
-        <form className="modal-form" onSubmit={onSubmit}>
+        <form ref={formRef} className="modal-form" onSubmit={onSubmit}>
           <div className="modal-body" ref={bodyRef}>
             {message && (
               <div
