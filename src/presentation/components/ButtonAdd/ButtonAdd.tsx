@@ -3,6 +3,7 @@ import "./ButtonAdd.css";
 import { Universidad } from "../../../core/entities/universidad.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
+import { FormField, RequiredFieldsLegend } from "../FormField/FormField";
 import { useTimedMessage } from "../../../hooks/useTimedMessage";
 import { createRealtimeRecord } from "../../../firebase/realtimeRepository";
 
@@ -113,51 +114,87 @@ export const ButtonAdd = ({ canWrite = true }: ButtonAddProps) => {
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
       >
-        <input
-          type="text"
-          name="nombre"
-          placeholder="Nombre universidad"
-          value={formData.nombre}
-          onChange={handleChange}
-          required
-        />
+        <RequiredFieldsLegend />
 
-        <input
-          type="text"
-          name="contacto"
-          placeholder="Contacto (opcional)"
-          value={formData.contacto}
-          onChange={handleChange}
-        />
-        <input
-          type="url"
-          name="linkedin"
-          placeholder="LinkedIn (opcional)"
-          value={formData.redes?.linkedin}
-          onChange={handleChange}
-        />
-        <input
-          type="url"
-          name="instagram"
-          placeholder="Instagram (opcional)"
-          value={formData.redes?.instagram}
-          onChange={handleChange}
-        />
-        <input
-          type="url"
-          name="x"
-          placeholder="X (Twitter) (opcional)"
-          value={formData.redes?.x}
-          onChange={handleChange}
-        />
+        <FormField label="Nombre de la universidad" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="nombre"
+              value={formData.nombre}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
 
-        <textarea
-          name="descripcion"
-          placeholder="Descripción"
-          value={formData.descripcion}
-          onChange={handleChange}
-          required
-        />
+        <FormField label="Contacto">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="contacto"
+              value={formData.contacto}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="LinkedIn" hint="Incluí https:// al principio.">
+          {(field) => (
+            <input
+              {...field}
+              type="url"
+              inputMode="url"
+              autoComplete="url"
+              name="linkedin"
+              placeholder="https://linkedin.com/company/..."
+              value={formData.redes?.linkedin}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Instagram">
+          {(field) => (
+            <input
+              {...field}
+              type="url"
+              inputMode="url"
+              autoComplete="url"
+              name="instagram"
+              placeholder="https://instagram.com/..."
+              value={formData.redes?.instagram}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="X (Twitter)">
+          {(field) => (
+            <input
+              {...field}
+              type="url"
+              inputMode="url"
+              autoComplete="url"
+              name="x"
+              placeholder="https://x.com/..."
+              value={formData.redes?.x}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Descripción" required>
+          {(field) => (
+            <textarea
+              {...field}
+              name="descripcion"
+              value={formData.descripcion}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
       </ModalForm>
     </>
   );

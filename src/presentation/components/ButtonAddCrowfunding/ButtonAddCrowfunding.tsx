@@ -3,6 +3,7 @@ import "../ButtonAdd/ButtonAdd.css";
 import { Crowfunding } from "../../../core/entities/crowfunding.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
+import { FormField, RequiredFieldsLegend } from "../FormField/FormField";
 import { useTimedMessage } from "../../../hooks/useTimedMessage";
 import { createRealtimeRecord } from "../../../firebase/realtimeRepository";
 
@@ -87,56 +88,78 @@ export const ButtonAddCrowfunding = ({ canWrite = true }: ButtonAddCrowfundingPr
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
       >
-        <input
-          type="text"
-          name="nombrePlataforma"
-          placeholder="Nombre de la plataforma"
-          value={formData.nombrePlataforma}
-          onChange={handleChange}
-          required
-        />
+        <RequiredFieldsLegend />
 
-        <input
-          type="text"
-          name="contacto"
-          placeholder="Contacto (opcional)"
-          value={formData.contacto}
-          onChange={handleChange}
-        />
+        <FormField label="Nombre de la plataforma" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="nombrePlataforma"
+              value={formData.nombrePlataforma}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
 
-        <textarea
-          name="descripcion"
-          placeholder="Descripción"
-          value={formData.descripcion}
-          onChange={handleChange}
-          required
-        />
+        <FormField label="Contacto">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="contacto"
+              value={formData.contacto}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
 
-        <input
-          type="text"
-          name="facilidadUso"
-          placeholder="Facilidad de uso"
-          value={formData.facilidadUso}
-          onChange={handleChange}
-          required
-        />
+        <FormField label="Descripción" required>
+          {(field) => (
+            <textarea
+              {...field}
+              name="descripcion"
+              value={formData.descripcion}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
 
-        <input
-          type="text"
-          name="comisiones"
-          placeholder="Comisiones"
-          value={formData.comisiones}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="algoritmo"
-          placeholder="Algoritmos"
-          value={formData.algoritmo}
-          onChange={handleChange}
-          required
-        />
+        <FormField label="Facilidad de uso" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="facilidadUso"
+              value={formData.facilidadUso}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Comisiones" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="comisiones"
+              value={formData.comisiones}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Algoritmos" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="algoritmo"
+              value={formData.algoritmo}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
       </ModalForm>
     </>
   );

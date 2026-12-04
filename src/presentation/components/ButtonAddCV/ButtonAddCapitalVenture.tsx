@@ -3,6 +3,7 @@ import "../ButtonAdd/ButtonAdd.css";
 import { CapitalVentures } from "../../../core/entities/capitalVentures.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
+import { FormField, RequiredFieldsLegend } from "../FormField/FormField";
 import { useTimedMessage } from "../../../hooks/useTimedMessage";
 import { createRealtimeRecord } from "../../../firebase/realtimeRepository";
 
@@ -99,100 +100,153 @@ export const ButtonAddCapitalVentures = ({ canWrite = true }: ButtonAddCapitalVe
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
       >
-        <input
-          type="text"
-          name="nombre"
-          placeholder="Nombre"
-          value={formData.nombre}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="sitioWeb"
-          placeholder="Sitio Web"
-          value={formData.sitioWeb}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="contacto"
-          placeholder="Contacto (opcional)"
-          value={formData.contacto}
-          onChange={handleChange}
-        />
-        <input
-          type="text"
-          name="region"
-          placeholder="Región"
-          value={formData.region}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="tipoInversion"
-          placeholder="Tipo de inversión"
-          value={formData.tipoInversion}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="foco"
-          placeholder="Foco"
-          value={formData.foco}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="etapa"
-          placeholder="Etapa"
-          value={formData.etapa}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="montoPromedio"
-          placeholder="Monto promedio"
-          value={formData.montoPromedio}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="perfilBuscado"
-          placeholder="Perfil buscado"
-          value={formData.perfilBuscado}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="convocatoria"
-          placeholder="Convocatoria"
-          value={formData.convocatoria}
-          onChange={handleChange}
-          required
-        />
-        <textarea
-          name="comentario"
-          placeholder="Comentario"
-          value={formData.comentario}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="algoritmo"
-          placeholder="Algoritmo"
-          value={formData.algoritmo}
-          onChange={handleChange}
-          required
-        />
+        <RequiredFieldsLegend />
+
+        <FormField label="Nombre" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="nombre"
+              value={formData.nombre}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Sitio web" required hint="Incluí https:// al principio.">
+          {(field) => (
+            <input
+              {...field}
+              type="url"
+              inputMode="url"
+              autoComplete="url"
+              placeholder="https://..."
+              name="sitioWeb"
+              value={formData.sitioWeb}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Contacto">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="contacto"
+              value={formData.contacto}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Región" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="region"
+              value={formData.region}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Tipo de inversión" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="tipoInversion"
+              value={formData.tipoInversion}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Foco" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="foco"
+              value={formData.foco}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Etapa" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="etapa"
+              value={formData.etapa}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Monto promedio" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="montoPromedio"
+              value={formData.montoPromedio}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Perfil buscado" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="perfilBuscado"
+              value={formData.perfilBuscado}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Convocatoria" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="convocatoria"
+              value={formData.convocatoria}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Comentario" required>
+          {(field) => (
+            <textarea
+              {...field}
+              name="comentario"
+              value={formData.comentario}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Algoritmo" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="algoritmo"
+              value={formData.algoritmo}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
       </ModalForm>
     </>
   );

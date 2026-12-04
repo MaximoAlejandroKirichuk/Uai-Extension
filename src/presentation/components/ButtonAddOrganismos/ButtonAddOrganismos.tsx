@@ -3,6 +3,7 @@ import "../ButtonAdd/ButtonAdd.css";
 import { OrganismoEstado } from "../../../core/entities/organismosEstado.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
+import { FormField, RequiredFieldsLegend } from "../FormField/FormField";
 import { useTimedMessage } from "../../../hooks/useTimedMessage";
 import { createRealtimeRecord } from "../../../firebase/realtimeRepository";
 
@@ -89,7 +90,9 @@ export const ButtonAddOrganismoEstado = ({ canWrite = true }: ButtonAddOrganismo
 
   return (
     <>
-      <button className="floating-button" onClick={handleOpen}>+</button>
+      <button className="floating-button" onClick={handleOpen}>
+        +
+      </button>
 
       <ModalForm
         title="Agregar nuevo Organismo del Estado"
@@ -100,81 +103,148 @@ export const ButtonAddOrganismoEstado = ({ canWrite = true }: ButtonAddOrganismo
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
       >
-        <input
-          name="nombre"
-          placeholder="Nombre del organismo"
-          value={formData.nombre}
-          onChange={handleChange}
-          required
-        />
-        <input
-          name="area"
-          placeholder="Área o dependencia"
-          value={formData.area}
-          onChange={handleChange}
-          required
-        />
-        <textarea
-          name="descripcion"
-          placeholder="Descripción general"
-          value={formData.descripcion}
-          onChange={handleChange}
-          required
-        />
-        <textarea
-          name="programas"
-          placeholder="Programas o líneas de apoyo"
-          value={formData.programas}
-          onChange={handleChange}
-        />
-        <input
-          name="tiposFinanciamiento"
-          placeholder="Tipos de financiamiento"
-          value={formData.tiposFinanciamiento}
-          onChange={handleChange}
-        />
-        <input
-          name="fechasRelevantes"
-          placeholder="Fechas relevantes"
-          value={formData.fechasRelevantes}
-          onChange={handleChange}
-        />
-        <textarea
-          name="requisitosAcceso"
-          placeholder="Requisitos para acceder"
-          value={formData.requisitosAcceso}
-          onChange={handleChange}
-        />
-        <input
-          name="contacto"
-          placeholder="Contacto oficial"
-          value={formData.contacto}
-          onChange={handleChange}
-        />
-        <input
-          name="enlaces"
-          placeholder="Enlaces útiles"
-          value={formData.enlaces}
-          onChange={handleChange}
-        />
-        <input
-          name="estadoSeguimiento"
-          placeholder="Estado / seguimiento"
-          value={formData.estadoSeguimiento}
-          onChange={handleChange}
-        />
-        <input
-          name="beneficiarios"
-          placeholder="Beneficiarios objetivo"
-          value={formData.beneficiarios}
-          onChange={handleChange}
-        />
-        <input
-          name="alianzas"
-          placeholder="Alianzas o colaboraciones"
-          value={formData.alianzas}
-          onChange={handleChange}
-        />
+        <RequiredFieldsLegend />
+
+        <FormField label="Nombre del organismo" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="nombre"
+              value={formData.nombre}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Área o dependencia" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="area"
+              value={formData.area}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Descripción general" required>
+          {(field) => (
+            <textarea
+              {...field}
+              name="descripcion"
+              value={formData.descripcion}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Programas o líneas de apoyo">
+          {(field) => (
+            <textarea
+              {...field}
+              name="programas"
+              value={formData.programas}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Tipos de financiamiento">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="tiposFinanciamiento"
+              value={formData.tiposFinanciamiento}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Fechas relevantes">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="fechasRelevantes"
+              value={formData.fechasRelevantes}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Requisitos para acceder">
+          {(field) => (
+            <textarea
+              {...field}
+              name="requisitosAcceso"
+              value={formData.requisitosAcceso}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Contacto oficial">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="contacto"
+              value={formData.contacto}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Enlaces útiles">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="enlaces"
+              value={formData.enlaces}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Estado / seguimiento">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="estadoSeguimiento"
+              value={formData.estadoSeguimiento}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Beneficiarios objetivo">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="beneficiarios"
+              value={formData.beneficiarios}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Alianzas o colaboraciones">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="alianzas"
+              value={formData.alianzas}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
       </ModalForm>
     </>
   );

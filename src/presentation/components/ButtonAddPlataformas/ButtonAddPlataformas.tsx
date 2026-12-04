@@ -3,6 +3,7 @@ import "../ButtonAdd/ButtonAdd.css";
 import { Plataforma } from "../../../core/entities/plataformas.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
+import { FormField, RequiredFieldsLegend } from "../FormField/FormField";
 import { useTimedMessage } from "../../../hooks/useTimedMessage";
 import { createRealtimeRecord } from "../../../firebase/realtimeRepository";
 
@@ -95,84 +96,126 @@ export const ButtonAddPlataformas = ({ canWrite = true }: ButtonAddPlataformasPr
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
       >
-        <input
-          type="text"
-          name="nombrePlataforma"
-          placeholder="Nombre de la plataforma"
-          value={formData.nombrePlataforma}
-          onChange={handleChange}
-          required
-        />
-        <textarea
-          name="descripcion"
-          placeholder="Descripción"
-          value={formData.descripcion}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="contacto"
-          placeholder="Contacto (opcional)"
-          value={formData.contacto}
-          onChange={handleChange}
-        />
-        <input
-          type="text"
-          name="tipoPlataforma"
-          placeholder="Tipo de plataforma"
-          value={formData.tipoPlataforma}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="industria"
-          placeholder="Industria"
-          value={formData.industria}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="etapaCubre"
-          placeholder="Etapa que cubre"
-          value={formData.etapaCubre}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="montoPromedio"
-          placeholder="Monto promedio"
-          value={formData.montoPromedio}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="requisitosAcceso"
-          placeholder="Requisitos de acceso"
-          value={formData.requisitosAcceso}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="costoComision"
-          placeholder="Costo/Comisión"
-          value={formData.costoComision}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="algoritmo"
-          placeholder="Algoritmo"
-          value={formData.algoritmo}
-          onChange={handleChange}
-          required
-        />
+        <RequiredFieldsLegend />
+
+        <FormField label="Nombre de la plataforma" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="nombrePlataforma"
+              value={formData.nombrePlataforma}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Descripción" required>
+          {(field) => (
+            <textarea
+              {...field}
+              name="descripcion"
+              value={formData.descripcion}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Contacto">
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="contacto"
+              value={formData.contacto}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Tipo de plataforma" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="tipoPlataforma"
+              value={formData.tipoPlataforma}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Industria" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="industria"
+              value={formData.industria}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Etapa que cubre" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="etapaCubre"
+              value={formData.etapaCubre}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Monto promedio" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="montoPromedio"
+              value={formData.montoPromedio}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Requisitos de acceso" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="requisitosAcceso"
+              value={formData.requisitosAcceso}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Costo/Comisión" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="costoComision"
+              value={formData.costoComision}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Algoritmo" required>
+          {(field) => (
+            <input
+              {...field}
+              type="text"
+              name="algoritmo"
+              value={formData.algoritmo}
+              onChange={handleChange}
+            />
+          )}
+        </FormField>
       </ModalForm>
     </>
   );
