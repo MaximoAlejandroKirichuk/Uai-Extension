@@ -24,6 +24,15 @@ describe("ButtonAdd", () => {
     expect(fab).toHaveAttribute("type", "button");
   });
 
+  it("draws the floating button as an icon instead of a text glyph", () => {
+    render(<ButtonAdd />);
+
+    const fab = screen.getByRole("button", { name: "Agregar universidad" });
+
+    expect(fab.querySelector("svg")).toBeInTheDocument();
+    expect(fab).toHaveTextContent("");
+  });
+
   it("hides the floating button for read-only sessions", () => {
     render(<ButtonAdd canWrite={false} />);
 

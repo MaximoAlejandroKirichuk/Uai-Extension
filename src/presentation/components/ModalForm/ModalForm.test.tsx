@@ -218,4 +218,44 @@ describe("ModalForm", () => {
     expect((form as HTMLFormElement).checkValidity()).toBe(false);
     expect(screen.getByLabelText("Contacto")).toHaveFocus();
   });
+
+  it("draws the close affordance as an icon instead of a text glyph", () => {
+    render(
+      <ModalForm
+        title="Guardar registro"
+        isOpen
+        message={null}
+        onClose={vi.fn()}
+        onSubmit={vi.fn()}
+      >
+        <input aria-label="Nombre" />
+      </ModalForm>,
+    );
+
+    const close = screen.getByRole("button", { name: /cerrar/i });
+
+    expect(close.querySelector("svg")).toBeInTheDocument();
+    expect(close).toHaveTextContent("");
+  });
+
+  it("keeps the feedback out of the scrolling body so the fields do not move", () => {
+    render(
+      <ModalForm
+        title="Guardar registro"
+        isOpen
+        message={{ type: "success", text: "Guardado" }}
+        onClose={vi.fn()}
+        onSubmit={vi.fn()}
+      >
+        <input aria-label="Nombre" />
+      </ModalForm>,
+    );
+
+    const feedback = screen.getByRole("status");
+
+    expect(feedback.closest("footer")).not.toBeNull();
+    expect(feedback.compareDocumentPosition(screen.getByLabelText("Nombre"))).toBe(
+      Node.DOCUMENT_POSITION_PRECEDING,
+    );
+  });
 });
