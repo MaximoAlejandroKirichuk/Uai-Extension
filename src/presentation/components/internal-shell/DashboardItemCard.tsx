@@ -18,7 +18,7 @@ export const DashboardItemCard = ({
   footer,
 }: DashboardItemCardProps) => {
   return (
-    <article className="flex h-full flex-col rounded-[1.5rem] border border-[color:var(--color-border)] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="flex h-full min-w-0 flex-col rounded-[1.5rem] [overflow-wrap:anywhere] border border-[color:var(--color-border)] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="mb-3 flex items-start justify-between gap-4">
         <h2 className="text-lg font-semibold tracking-tight text-[color:var(--color-text)]">
           {title}
