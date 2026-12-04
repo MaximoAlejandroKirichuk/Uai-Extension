@@ -14,8 +14,8 @@ export const InternalPortalShell = ({
   children,
 }: InternalPortalShellProps) => {
   return (
-    <div className="min-h-screen bg-[var(--color-surface)] text-[color:var(--color-text)]">
-      <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-viewport bg-[var(--color-surface)] text-[color:var(--color-text)]">
+      <div className="mx-auto flex min-h-viewport w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
         <header className="overflow-hidden rounded-[2rem] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] shadow-sm">
           <div className="border-b border-[color:var(--color-border)] px-6 py-5 sm:px-8">
             <p className="text-xs font-semibold text-[color:var(--color-brand)]">

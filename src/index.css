@@ -14,12 +14,20 @@
   --color-danger: #b42318;
 }
 
+/* Single declaration block so the 100vh fallback stays under the dvh value.
+   Separate utilities cannot do this: Tailwind emits min-h-screen after min-h-dvh. */
+.min-h-viewport {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 html {
   background: var(--color-surface);
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--color-surface);
   color: var(--color-text);
 }
