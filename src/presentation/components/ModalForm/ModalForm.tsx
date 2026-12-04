@@ -51,7 +51,12 @@ export const ModalForm = ({
         <h2 className="mb-5 text-center">{title}</h2>
 
         {message && (
-          <div className={`feedback-message ${message.type}`}>{message.text}</div>
+          <div
+            className={`feedback-message ${message.type}`}
+            role={message.type === "error" ? "alert" : "status"}
+          >
+            {message.text}
+          </div>
         )}
 
         {scroll ? <div className="form-scroll-container">{form}</div> : form}
