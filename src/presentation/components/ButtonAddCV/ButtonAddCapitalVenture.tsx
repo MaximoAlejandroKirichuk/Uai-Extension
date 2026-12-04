@@ -88,7 +88,12 @@ export const ButtonAddCapitalVentures = ({ canWrite = true }: ButtonAddCapitalVe
 
   return (
     <>
-      <button className="floating-button" onClick={handleOpen}>
+      <button
+        type="button"
+        className="floating-button"
+        onClick={handleOpen}
+        aria-label="Agregar capital de riesgo"
+      >
         +
       </button>
       <ModalForm

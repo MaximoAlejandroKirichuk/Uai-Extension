@@ -76,7 +76,12 @@ export const ButtonAddCrowfunding = ({ canWrite = true }: ButtonAddCrowfundingPr
 
   return (
     <>
-      <button className="floating-button" onClick={handleOpen}>
+      <button
+        type="button"
+        className="floating-button"
+        onClick={handleOpen}
+        aria-label="Agregar crowdfunding"
+      >
         +
       </button>
       <ModalForm

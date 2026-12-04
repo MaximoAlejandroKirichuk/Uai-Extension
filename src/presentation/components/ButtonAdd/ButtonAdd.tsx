@@ -102,7 +102,12 @@ export const ButtonAdd = ({ canWrite = true }: ButtonAddProps) => {
 
   return (
     <>
-      <button className="floating-button" onClick={handleOpen}>
+      <button
+        type="button"
+        className="floating-button"
+        onClick={handleOpen}
+        aria-label="Agregar universidad"
+      >
         +
       </button>
       <ModalForm

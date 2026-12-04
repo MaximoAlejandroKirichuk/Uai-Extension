@@ -84,7 +84,12 @@ export const ButtonAddPlataformas = ({ canWrite = true }: ButtonAddPlataformasPr
 
   return (
     <>
-      <button className="floating-button" onClick={handleOpen}>
+      <button
+        type="button"
+        className="floating-button"
+        onClick={handleOpen}
+        aria-label="Agregar plataforma"
+      >
         +
       </button>
       <ModalForm

@@ -90,7 +90,12 @@ export const ButtonAddOrganismoEstado = ({ canWrite = true }: ButtonAddOrganismo
 
   return (
     <>
-      <button className="floating-button" onClick={handleOpen}>
+      <button
+        type="button"
+        className="floating-button"
+        onClick={handleOpen}
+        aria-label="Agregar organismo del Estado"
+      >
         +
       </button>
 
