@@ -98,7 +98,6 @@ export const ButtonAddCapitalVentures = ({ canWrite = true }: ButtonAddCapitalVe
         onClose={handleClose}
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
-        scroll
       >
         <input
           type="text"

@@ -99,7 +99,6 @@ export const ButtonAddOrganismoEstado = ({ canWrite = true }: ButtonAddOrganismo
         onClose={handleClose}
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
-        scroll
       >
         <input
           name="nombre"

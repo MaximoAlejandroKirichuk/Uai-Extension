@@ -94,7 +94,6 @@ export const ButtonAddPlataformas = ({ canWrite = true }: ButtonAddPlataformasPr
         onClose={handleClose}
         onSubmit={handleSubmit}
         pendingLabel="Guardando..."
-        scroll
       >
         <input
           type="text"

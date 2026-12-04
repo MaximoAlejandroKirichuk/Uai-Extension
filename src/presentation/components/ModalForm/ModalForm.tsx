@@ -11,7 +11,6 @@ interface ModalFormProps {
   children: ReactNode;
   submitLabel?: string;
   pendingLabel?: string;
-  scroll?: boolean;
 }
 
 export const ModalForm = ({
@@ -24,7 +23,6 @@ export const ModalForm = ({
   children,
   submitLabel = "Guardar",
   pendingLabel = "Guardando...",
-  scroll = false,
 }: ModalFormProps) => {
   if (!isOpen) {
     return null;
@@ -35,15 +33,6 @@ export const ModalForm = ({
       onClose();
     }
   };
-
-  const form = (
-    <form onSubmit={onSubmit}>
-      {children}
-      <button type="submit" className="modal-submit" disabled={pending}>
-        {pending ? pendingLabel : submitLabel}
-      </button>
-    </form>
-  );
 
   return (
     <div className="modal-overlay" onClick={handleClose}>
@@ -59,7 +48,12 @@ export const ModalForm = ({
           </div>
         )}
 
-        {scroll ? <div className="form-scroll-container">{form}</div> : form}
+        <form onSubmit={onSubmit}>
+          {children}
+          <button type="submit" className="modal-submit" disabled={pending}>
+            {pending ? pendingLabel : submitLabel}
+          </button>
+        </form>
 
         <button onClick={handleClose} className="close-button" disabled={pending}>
           Cerrar
