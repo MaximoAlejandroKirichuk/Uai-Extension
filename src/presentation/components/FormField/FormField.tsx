@@ -10,7 +10,10 @@ const FOCUS_RING =
 const CONTROL = [
   "w-full rounded-2xl border border-[color:var(--color-input-border)]",
   "bg-[var(--color-surface-elevated)] px-3 py-2.5",
-  "text-sm text-[color:var(--color-text)] placeholder:text-[color:var(--color-text-muted)]",
+  // 16px on a phone keeps iOS Safari from zooming in when a control takes the
+  // focus; the smaller size returns once there is room for it, which is the
+  // same pair the search and filter controls of the dashboards use.
+  "text-base sm:text-sm text-[color:var(--color-text)] placeholder:text-[color:var(--color-text-muted)]",
   "transition",
   // Invalid is only shown once the user has interacted with the control, so a
   // required field does not look broken while the form is still untouched.
