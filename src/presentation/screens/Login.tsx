@@ -1,5 +1,7 @@
-import { Pressable } from "../components/Pressable";
 import { useAuth } from "../../hooks/useAuth";
+
+const FOCUS_RING =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
 
 export const Login = () => {
 
@@ -22,26 +24,34 @@ export const Login = () => {
 
         <form className="space-y-4" onSubmit={onSubmit}>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label htmlFor="login-email" className="block text-sm font-medium text-gray-700 mb-1">
+              Email
+            </label>
             <input
+              id="login-email"
               type="email"
               name="email"
+              autoComplete="email"
               value={formData.email}
               onChange={onInputChange}
-              className="w-full px-4 py-2 border border-gray-500 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+              className="w-full min-h-11 px-4 py-2 border border-gray-500 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
               placeholder="your@email.com"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label htmlFor="login-password" className="block text-sm font-medium text-gray-700 mb-1">
+              Password
+            </label>
             <input
+              id="login-password"
               type="password"
               name="password"
+              autoComplete="current-password"
               value={formData.password}
               onChange={onInputChange}
-              className="w-full px-4 py-2 border border-gray-500 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+              className="w-full min-h-11 px-4 py-2 border border-gray-500 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
               placeholder="••••••••"
               required
             />
@@ -53,11 +63,13 @@ export const Login = () => {
             </p>
           )}
 
-          <Pressable
+          <button
             type="submit"
             disabled={authPending}
-            label={loading ? "Ingresando..." : "Login"}
-          />
+            className={`w-full min-h-11 rounded-lg bg-indigo-600 py-2.5 font-medium text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS_RING}`}
+          >
+            {loading ? "Ingresando..." : "Login"}
+          </button>
         </form>
 
         <div className="mt-6 border-t border-gray-200 pt-6">
@@ -65,7 +77,7 @@ export const Login = () => {
             type="button"
             onClick={onGuestSignIn}
             disabled={authPending}
-            className="w-full rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+            className={`w-full min-h-11 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS_RING}`}
           >
             {guestLoading ? "Ingresando como invitado..." : "Continuar como invitado"}
           </button>
