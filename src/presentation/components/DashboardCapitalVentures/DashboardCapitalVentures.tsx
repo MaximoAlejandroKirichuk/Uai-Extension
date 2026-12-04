@@ -11,6 +11,7 @@ import { ItemCapitalVenture } from "./CapitalVentures/ItemCapitalVentures";
 import { useRealtimeList } from "../../../hooks/useRealtimeList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
+  CARD_GRID_CLASS,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -122,7 +123,7 @@ export const DashboardCapitalVentures = ({ canWrite = true }: DashboardCapitalVe
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className={CARD_GRID_CLASS}>
               {filtrados.map((venture: CapitalVentures) => (
                 <ItemCapitalVenture
                   key={venture.id}

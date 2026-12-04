@@ -11,6 +11,7 @@ import { ItemPlataforma } from "./Plataformas/ItemPlataforma";
 import { useRealtimeList } from "../../../hooks/useRealtimeList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
+  CARD_GRID_CLASS,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -112,7 +113,7 @@ export const DashboardPlataformas = ({ canWrite = true }: DashboardPlataformasPr
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className={CARD_GRID_CLASS}>
               {plataformasFiltradas.map((plataforma: Plataforma) => (
                 <ItemPlataforma
                   key={plataforma.id}

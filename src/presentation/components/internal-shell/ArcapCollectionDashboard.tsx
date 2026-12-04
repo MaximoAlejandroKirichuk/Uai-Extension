@@ -3,6 +3,7 @@ import type { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import type { ArcapTraceable } from "../../../core/entities/arcap.entity";
 import { useRealtimeList } from "../../../hooks/useRealtimeList";
 import { EmptyState, ErrorState, LoadingState } from "./AsyncStates";
+import { CARD_GRID_CLASS } from "./cardGrid";
 import { SectionHeader } from "./SectionHeader";
 
 type ArcapRecord = ArcapTraceable & { nombre: string };
@@ -122,7 +123,7 @@ export const ArcapCollectionDashboard = <T extends ArcapRecord>({
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className={CARD_GRID_CLASS}>
               {filtrados.map(renderItem)}
             </div>
           )}
