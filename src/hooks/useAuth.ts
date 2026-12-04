@@ -4,11 +4,7 @@ import { useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { auth } from "../firebase/firebaseConfig";
-import { User } from "../core/entities/user.entity";
-import {
-  resolveCanWrite,
-  resolveReadonly,
-} from "../core/entities/session-access";
+import { mapFirebaseUser } from "../firebase/authUser";
 import { setUser } from "../store/slices/user/userSlice";
 
 export const useAuth = () => {
@@ -31,24 +27,6 @@ export const useAuth = () => {
       ...prev,
       [name]: value,
     }));
-  };
-
-  const mapFirebaseUser = async (userFirebase: FirebaseUser): Promise<User> => {
-    // Force a token refresh so freshly assigned custom claims (e.g. `readonly`)
-    // are always read from the backend instead of a stale cached ID token.
-    const tokenResult = await userFirebase.getIdTokenResult(true);
-    const emailUser = userFirebase.email || "";
-    const claimsReadonly = tokenResult.claims.readonly === true;
-    const isAnonymous = userFirebase.isAnonymous === true;
-
-    return {
-      emailUser,
-      token: tokenResult.token,
-      localId: userFirebase.uid,
-      readonly: resolveReadonly(emailUser, claimsReadonly, isAnonymous),
-      canWrite: resolveCanWrite(emailUser, claimsReadonly, isAnonymous),
-      isAnonymous,
-    };
   };
 
   const completeSignIn = async (userFirebase: FirebaseUser) => {

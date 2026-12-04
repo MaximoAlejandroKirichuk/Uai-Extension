@@ -3,12 +3,19 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
-const { useSelectorMock } = vi.hoisted(() => ({
+const { useSelectorMock, restoringMock } = vi.hoisted(() => ({
   useSelectorMock: vi.fn(),
+  restoringMock: vi.fn(() => false),
 }));
 
 vi.mock("react-redux", () => ({
   useSelector: (selector: unknown) => useSelectorMock(selector),
+}));
+
+// The session restore talks to Firebase Auth and has its own test; here the
+// session state is always already known.
+vi.mock("./hooks/useSessionRestore", () => ({
+  useSessionRestore: () => ({ restoring: restoringMock() }),
 }));
 
 vi.mock("./presentation/screens/Home", () => ({
@@ -182,5 +189,19 @@ describe("App routing", () => {
 
     expect(screen.getByText("Login route")).toBeInTheDocument();
     expect(screen.queryByText("Home route")).not.toBeInTheDocument();
+  });
+
+  it("waits for the Firebase session before guarding a module route", () => {
+    restoringMock.mockReturnValueOnce(true);
+    useSelectorMock.mockReturnValue({ value: { user: null } });
+
+    render(
+      <MemoryRouter initialEntries={["/Home/universidades"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent(/restaurando la sesión/i);
+    expect(screen.queryByText("Login route")).not.toBeInTheDocument();
   });
 });
