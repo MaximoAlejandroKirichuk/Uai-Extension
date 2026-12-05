@@ -8,7 +8,7 @@ import {
   setError,
   setLoading,
 } from "../../../store/slices/incubadoras/incubadorasSlice";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import {
   CardGridSkeleton,
   EmptyState,
@@ -130,7 +130,7 @@ export const DashboardIncubadoras = () => {
   const [busqueda, setBusqueda] = useState("");
   const [provincia, setProvincia] = useState("");
 
-  useRealtimeList<Incubadora>({
+  useDirectoryList<Incubadora>({
     path: "incubadoras",
     action: fetchIncubadoras,
     setLoadingAction: setLoading,

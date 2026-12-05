@@ -8,7 +8,7 @@ import {
 } from "../../../store/slices/organismosEstados/organismosEstados";
 import { OrganismoEstado } from "../../../core/entities/organismosEstado.entity";
 import { ItemOrganismosEstados } from "./OrganismosEstados/ItemOrganismosEstados";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
   CARD_GRID_CLASS,
@@ -31,7 +31,7 @@ export const DashboardOrganismos = ({ canWrite = true }: DashboardOrganismosProp
 
   const [busqueda, setBusqueda] = useState("");
 
-  useRealtimeList<OrganismoEstado>({
+  useDirectoryList<OrganismoEstado>({
     path: "organismosEstado",
     action: fetchOrganismos,
     setLoadingAction: setLoading,

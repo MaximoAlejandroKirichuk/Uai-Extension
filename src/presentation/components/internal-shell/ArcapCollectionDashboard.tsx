@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import type { ArcapTraceable } from "../../../core/entities/arcap.entity";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { EmptyState, ErrorState } from "./AsyncStates";
 import { CardGridSkeleton } from "./CardGridSkeleton";
 import { CARD_GRID_CLASS } from "./cardGrid";
@@ -51,7 +51,7 @@ export const ArcapCollectionDashboard = <T extends ArcapRecord>({
 }: ArcapCollectionDashboardProps<T>) => {
   const [busqueda, setBusqueda] = useState<string>("");
 
-  useRealtimeList<T>({
+  useDirectoryList<T>({
     path,
     action: fetchAction,
     setLoadingAction,
