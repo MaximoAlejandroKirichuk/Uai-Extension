@@ -1,4 +1,5 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Mock } from "vitest";
 import { DashboardIncubadoras } from "./DashboardIncubadoras";
@@ -103,6 +104,91 @@ describe("DashboardIncubadoras", () => {
     expect(screen.getByText(/^1 registro$/)).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: /incubadora prueba/i })).toBeInTheDocument();
+  });
+
+  it("renders a card list for small viewports with every field and tappable contacts", () => {
+    render(<DashboardIncubadoras />);
+
+    const cardList = screen.getByRole("list", { name: /incubadoras/i });
+    expect(cardList).toHaveClass("md:hidden");
+
+    const card = within(cardList).getByRole("article");
+    expect(within(card).getByRole("heading", { name: /incubadora prueba/i })).toBeInTheDocument();
+    expect(within(card).getByText(/nro 1/i)).toBeInTheDocument();
+    expect(within(card).getByText("Buenos Aires")).toBeInTheDocument();
+    expect(within(card).getByText("La Plata")).toBeInTheDocument();
+    expect(within(card).getByText("20-12345678-9")).toBeInTheDocument();
+    expect(within(card).getByText("Responsable Prueba")).toBeInTheDocument();
+
+    const email = within(card).getByRole("link", { name: "responsable@example.com" });
+    expect(email).toHaveAttribute("href", "mailto:responsable@example.com");
+    expect(email).toHaveClass("min-h-11");
+
+    const phone = within(card).getByRole("link", { name: "123456789" });
+    expect(phone).toHaveAttribute("href", "tel:123456789");
+    expect(phone).toHaveClass("min-h-11");
+  });
+
+  it("keeps the card list and the table on the same filtered records", async () => {
+    mockState.incubadoras.incubadoras = [
+      ...mockState.incubadoras.incubadoras,
+      {
+        id: "in-2",
+        nroInscripcion: "2",
+        cuit: "",
+        nombre: "Incubadora Cordoba",
+        provincia: "Cordoba",
+        localidad: "",
+        direccion: "Calle 2",
+        nombreResponsable: "",
+        emailResponsable: "",
+        telefonoResponsable: "",
+      },
+    ];
+
+    render(<DashboardIncubadoras />);
+
+    const cardList = screen.getByRole("list", { name: /incubadoras/i });
+    expect(within(cardList).getAllByRole("article")).toHaveLength(2);
+
+    // The empty fields fall back to the same placeholder the table uses.
+    const cordoba = within(cardList).getAllByRole("article")[1];
+    expect(within(cordoba).getAllByText("-")).toHaveLength(5);
+    expect(within(cordoba).queryByRole("link")).not.toBeInTheDocument();
+
+    await userEvent.selectOptions(
+      screen.getByRole("combobox"),
+      "Cordoba"
+    );
+
+    const filteredCards = within(screen.getByRole("list", { name: /incubadoras/i })).getAllByRole(
+      "article"
+    );
+    expect(filteredCards).toHaveLength(1);
+    expect(
+      within(filteredCards[0]).getByRole("heading", { name: /incubadora cordoba/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("row")).toHaveLength(2); // header + the single match
+  });
+
+  it("marks every column header as a column scope", () => {
+    render(<DashboardIncubadoras />);
+
+    const headers = screen.getAllByRole("columnheader");
+    expect(headers).toHaveLength(8);
+    headers.forEach((header) => expect(header).toHaveAttribute("scope", "col"));
+  });
+
+  it("pins the name column so it stays readable while the table scrolls sideways", () => {
+    render(<DashboardIncubadoras />);
+
+    const nameHeader = screen.getByRole("columnheader", { name: "Nombre" });
+    expect(nameHeader).toHaveClass("sticky", "left-0");
+    expect(nameHeader.className).toContain("shadow-[8px_0_8px_-6px_var(--color-input-border)]");
+
+    const nameCell = screen.getByRole("cell", { name: /incubadora prueba/i });
+    expect(nameCell).toHaveClass("sticky", "left-0");
+    expect(nameCell.className).toContain("shadow-[8px_0_8px_-6px_var(--color-input-border)]");
   });
 
   it("uses the repository subscription helper for the incubadoras path", () => {
