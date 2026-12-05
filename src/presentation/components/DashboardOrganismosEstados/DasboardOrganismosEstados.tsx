@@ -85,7 +85,7 @@ export const DashboardOrganismos = ({ canWrite = true }: DashboardOrganismosProp
             <input
               type="text"
               placeholder="Buscar organismos"
-              className="w-full rounded-2xl border border-[color:var(--color-input-border)] bg-white px-4 py-3 text-base text-[color:var(--color-text)] outline-none sm:text-sm transition placeholder:text-[color:var(--color-text-muted)] focus:border-[color:var(--color-focus)] focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+              className="w-full rounded-2xl border border-[color:var(--color-input-border)] bg-white px-4 py-3 text-base text-[color:var(--color-text)] sm:text-sm transition placeholder:text-[color:var(--color-text-muted)] focus-visible:border-[color:var(--color-focus)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />

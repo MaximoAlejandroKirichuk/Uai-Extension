@@ -3,7 +3,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 const LABEL_CLASS = "block text-sm font-medium text-[color:var(--color-text)]";
 
-const INPUT_CLASS = `mt-1 w-full min-h-11 rounded-2xl border border-[color:var(--color-input-border)] bg-[var(--color-surface-elevated)] px-4 py-2.5 text-base text-[color:var(--color-text)] outline-none transition placeholder:text-[color:var(--color-text-muted)] focus:border-[color:var(--color-focus)] sm:text-sm ${FOCUS_RING}`;
+const INPUT_CLASS = `mt-1 w-full min-h-11 rounded-2xl border border-[color:var(--color-input-border)] bg-[var(--color-surface-elevated)] px-4 py-2.5 text-base text-[color:var(--color-text)] transition placeholder:text-[color:var(--color-text-muted)] focus-visible:border-[color:var(--color-focus)] sm:text-sm ${FOCUS_RING}`;
 
 const GUEST_NOTE_ID = "login-guest-note";
 

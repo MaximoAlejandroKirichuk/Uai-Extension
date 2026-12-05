@@ -17,6 +17,9 @@ import {
 const EVENT_GRID_CLASS =
   "grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4";
 
+const FOCUS_RING =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
+
 const formatValue = (value: string | null | undefined) => value || "No disponible";
 
 const formatSourceName = (event: ApiEvent) => event.fuente?.nombre || "Fuente no disponible";
@@ -32,7 +35,7 @@ const ExternalAction = ({ href, label }: { href: string; label: string }) => (
     href={href}
     target="_blank"
     rel="noreferrer"
-    className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-[color:var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-left text-[color:var(--color-text)] transition hover:border-[color:var(--color-brand)] hover:bg-white focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+    className={`group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-[color:var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-left text-[color:var(--color-text)] transition hover:border-[color:var(--color-brand)] hover:bg-white ${FOCUS_RING}`}
   >
     <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-white text-sm text-[color:var(--color-brand)] shadow-sm">
       ↗
@@ -99,7 +102,7 @@ const EventCard = ({ event }: { event: ApiEvent }) => (
 
     <Link
       to={`/Home/eventos/${event.id}`}
-      className="mx-5 mb-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+      className={`mx-5 mb-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 ${FOCUS_RING}`}
     >
       Ver detalle
     </Link>

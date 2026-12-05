@@ -22,7 +22,7 @@ const ExternalAction = ({ href, label }: { href: string; label: string }) => (
     href={href}
     target="_blank"
     rel="noreferrer"
-    className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius-surface-inner)] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-3 text-left text-[color:var(--color-text)] transition hover:border-[color:var(--color-brand)] focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+    className={`group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius-surface-inner)] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-3 text-left text-[color:var(--color-text)] transition hover:border-[color:var(--color-brand)] ${FOCUS_RING}`}
   >
     <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-[var(--color-surface)] text-sm text-[color:var(--color-brand)]">
       ↗

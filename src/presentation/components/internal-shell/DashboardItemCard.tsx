@@ -233,7 +233,7 @@ export const DeleteIconButton = ({ label, onClick }: DeleteIconButtonProps) => {
     <span className="group relative inline-flex shrink-0">
       <button
         type="button"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--color-danger)]/30 bg-[color:var(--color-danger)]/10 text-[color:var(--color-danger)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[var(--color-danger)] hover:text-white hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[color:var(--color-danger)]/20"
+        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--color-danger)]/30 bg-[color:var(--color-danger)]/10 text-[color:var(--color-danger)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[var(--color-danger)] hover:text-white hover:shadow-md ${FOCUS_RING}`}
         onClick={onClick}
         aria-label={label}
         aria-describedby={descriptionId}
