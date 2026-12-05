@@ -77,6 +77,24 @@ describe("DeleteIconButton", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("shows the warning to the keyboard, and not to a finger that already left", () => {
+    render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
+
+    const tooltip = screen.getByRole("tooltip");
+    // The button keeps the focus after a confirmation dialog hands it back, so
+    // plain focus-within left the warning on screen after a tap on a phone.
+    expect(tooltip.className).toContain("group-has-[:focus-visible]:opacity-100");
+    expect(tooltip.className).not.toContain("group-focus-within");
+  });
+
+  it("keeps the delete button at the smallest size a thumb can hit", () => {
+    render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
+
+    const button = screen.getByRole("button", { name: "Eliminar registro" });
+    expect(button.className).toContain("h-11");
+    expect(button.className).toContain("w-11");
+  });
+
   it("draws the delete icon instead of an emoji glyph", () => {
     render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
 
@@ -104,6 +122,25 @@ describe("DeleteIconButton", () => {
     expect(screen.getByText("Readonly item")).toBeInTheDocument();
     expect(screen.getByText("Existing data")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /eliminar registro/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("DashboardItemCard footer", () => {
+  it("keeps the footer links a thumb-width apart", () => {
+    render(
+      <DashboardItemCard
+        title="Registro"
+        deleteLabel="Eliminar registro"
+        onDelete={vi.fn()}
+        footer={<a href="https://example.org">Sitio web</a>}
+      >
+        <p>Existing data</p>
+      </DashboardItemCard>
+    );
+
+    const footer = screen.getByRole("link", { name: "Sitio web" }).parentElement as HTMLElement;
+    expect(footer.className).toContain("gap-3");
+    expect(footer.className).not.toContain("gap-2");
   });
 });
 

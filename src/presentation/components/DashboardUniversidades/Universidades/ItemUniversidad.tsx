@@ -1,5 +1,5 @@
 import { Universidad } from "../../../../core/entities/universidad.entity";
-import { CardDescription, DashboardItemCard } from "../../internal-shell";
+import { CARD_LINK_CLASS, CardDescription, DashboardItemCard } from "../../internal-shell";
 
 interface Props {
   uni: Universidad;
@@ -22,7 +22,7 @@ export const ItemUniversidad = ({ uni, id, onDelete, canDelete = true }: Props) 
               href={uni.redes.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-[color:var(--color-brand)] underline decoration-[color:var(--color-border)] underline-offset-4 transition hover:opacity-80"
+              className={CARD_LINK_CLASS}
             >
               LinkedIn
             </a>
@@ -32,7 +32,7 @@ export const ItemUniversidad = ({ uni, id, onDelete, canDelete = true }: Props) 
               href={uni.redes.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-[color:var(--color-brand)] underline decoration-[color:var(--color-border)] underline-offset-4 transition hover:opacity-80"
+              className={CARD_LINK_CLASS}
             >
               Instagram
             </a>
@@ -42,7 +42,7 @@ export const ItemUniversidad = ({ uni, id, onDelete, canDelete = true }: Props) 
               href={uni.redes.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-[color:var(--color-brand)] underline decoration-[color:var(--color-border)] underline-offset-4 transition hover:opacity-80"
+              className={CARD_LINK_CLASS}
             >
               X
             </a>

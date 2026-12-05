@@ -36,4 +36,13 @@ describe("AsyncStates", () => {
     expect(screen.queryByText(/stack trace/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/at /i)).not.toBeInTheDocument();
   });
+
+  it("only turns the spinner for a reader who did not ask for less movement", () => {
+    const { container } = render(<LoadingState />);
+
+    const spinner = container.querySelector('[aria-hidden="true"]') as HTMLElement;
+    expect(spinner.className).toContain("motion-safe:animate-spin");
+    // The arc on the muted ring still reads as "in flight" standing still.
+    expect(spinner.className).toContain("border-t-[color:var(--color-brand)]");
+  });
 });

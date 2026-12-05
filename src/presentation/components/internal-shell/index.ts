@@ -4,6 +4,7 @@ export { ModuleNav } from "./ModuleNav";
 export { SessionSummary } from "./SessionSummary";
 export { SectionHeader } from "./SectionHeader";
 export { CARD_GRID_CLASS } from "./cardGrid";
+export { CARD_LINK_CLASS } from "./cardLink";
 export { RecordCountChip } from "./RecordCountChip";
 export { EmptyState, ErrorState, LoadingState } from "./AsyncStates";
 export { CardGridSkeleton } from "./CardGridSkeleton";

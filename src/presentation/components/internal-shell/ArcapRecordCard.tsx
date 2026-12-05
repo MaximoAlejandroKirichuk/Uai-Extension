@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ArcapTraceable } from "../../../core/entities/arcap.entity";
+import { CARD_LINK_CLASS } from "./cardLink";
 import { CardDescription, DashboardItemCard } from "./DashboardItemCard";
 import {
   dedupeSegments,
@@ -40,9 +41,6 @@ const SOCIAL_LABELS: Array<[keyof NonNullable<ArcapRecord["redes"]>, string]> = 
   ["youtube", "YouTube"],
   ["tiktok", "TikTok"],
 ];
-
-const linkClassName =
-  "text-sm font-medium text-[color:var(--color-brand)] underline decoration-[color:var(--color-border)] underline-offset-4 transition hover:opacity-80";
 
 const Badge = ({ children }: { children: ReactNode }) => (
   <span className="inline-flex items-center rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface-muted)] px-2.5 py-1 text-xs font-semibold text-[color:var(--color-text-muted)]">
@@ -94,7 +92,7 @@ export const ArcapRecordCard = ({
       footer={
         <>
           {siteLink ? (
-            <a href={siteLink} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+            <a href={siteLink} target="_blank" rel="noopener noreferrer" className={CARD_LINK_CLASS}>
               Sitio web
             </a>
           ) : null}
@@ -104,7 +102,7 @@ export const ArcapRecordCard = ({
               href={record.redes?.[key]}
               target="_blank"
               rel="noopener noreferrer"
-              className={linkClassName}
+              className={CARD_LINK_CLASS}
             >
               {label}
             </a>

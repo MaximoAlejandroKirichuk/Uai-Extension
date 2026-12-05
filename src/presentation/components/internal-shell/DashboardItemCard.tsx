@@ -148,7 +148,7 @@ export const DashboardItemCard = ({
   }, [expanded]);
 
   return (
-    <article className="flex h-full min-w-0 flex-col rounded-[1.5rem] [overflow-wrap:anywhere] border border-[color:var(--color-border)] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="flex h-full min-w-0 flex-col rounded-[1.5rem] [overflow-wrap:anywhere] border border-[color:var(--color-border)] bg-white p-5 shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5">
       <div className="mb-3 flex items-start justify-between gap-4">
         <h2 className="text-lg font-semibold tracking-tight text-[color:var(--color-text)]">
           {title}
@@ -189,7 +189,9 @@ export const DashboardItemCard = ({
         </button>
       ) : null}
 
-      {footer ? <div className="mt-auto flex flex-wrap gap-2 pt-4">{footer}</div> : null}
+      {/* Twelve pixels between two 44px targets, so a thumb landing between
+          two links hits the gap rather than the wrong one. */}
+      {footer ? <div className="mt-auto flex flex-wrap gap-3 pt-4">{footer}</div> : null}
     </article>
   );
 };
@@ -231,17 +233,22 @@ export const DeleteIconButton = ({ label, onClick }: DeleteIconButtonProps) => {
     <span className="group relative inline-flex shrink-0">
       <button
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-danger)]/30 bg-[color:var(--color-danger)]/10 text-[color:var(--color-danger)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[var(--color-danger)] hover:text-white hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[color:var(--color-danger)]/20"
+        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--color-danger)]/30 bg-[color:var(--color-danger)]/10 text-[color:var(--color-danger)] shadow-sm transition duration-200 hover:bg-[var(--color-danger)] hover:text-white hover:shadow-md motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105 ${FOCUS_RING}`}
         onClick={onClick}
         aria-label={label}
         aria-describedby={descriptionId}
       >
         <TrashIcon />
       </button>
+      {/* `group-focus-within` also answered a tap: the button keeps the focus
+          after the confirmation dialog hands it back, so on a phone the
+          warning stayed on screen over the next card until something else was
+          touched. Asking for `:focus-visible` instead shows it to the keyboard,
+          which is who it was for, and to nobody else. */}
       <span
         id={descriptionId}
         role="tooltip"
-        className="pointer-events-none absolute right-0 top-12 z-10 w-48 rounded-2xl border border-[color:var(--color-danger)]/20 bg-[var(--color-danger)] px-3 py-2 text-xs font-semibold leading-5 text-white opacity-0 shadow-lg transition duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute right-0 top-12 z-10 w-48 rounded-2xl border border-[color:var(--color-danger)]/20 bg-[var(--color-danger)] px-3 py-2 text-xs font-semibold leading-5 text-white opacity-0 shadow-lg transition duration-200 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
       >
         Borra para siempre este registro.
       </span>

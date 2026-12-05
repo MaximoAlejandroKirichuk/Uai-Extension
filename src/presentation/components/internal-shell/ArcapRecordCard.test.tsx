@@ -83,6 +83,30 @@ describe("ArcapRecordCard", () => {
     expect(screen.queryByText(/Latinoamerica/)).not.toBeInTheDocument();
   });
 
+  it("gives every footer link a target a finger can land on", () => {
+    render(
+      <ArcapRecordCard
+        id="ARC-011"
+        record={{
+          nombre: "NXTP",
+          sitioWeb: "https://nxtp.vc",
+          estadoLink: "ok",
+          redes: { x: "https://x.com/nxtp", linkedin: "https://linkedin.com/company/nxtp" },
+        }}
+        fields={[]}
+      />
+    );
+
+    // "X" is a one-letter label: without a floor on both sides it was a ten by
+    // twenty pixel target sitting next to the others.
+    for (const name of ["Sitio web", "X", "LinkedIn"]) {
+      const link = screen.getByRole("link", { name });
+      expect(link.className).toContain("min-h-11");
+      expect(link.className).toContain("min-w-11");
+      expect(link.className).toContain("inline-flex");
+    }
+  });
+
   it("hides the delete button unless the caller allows it", () => {
     render(<ArcapRecordCard id="ARC-005" record={{ nombre: "Kaszek" }} fields={[]} />);
 

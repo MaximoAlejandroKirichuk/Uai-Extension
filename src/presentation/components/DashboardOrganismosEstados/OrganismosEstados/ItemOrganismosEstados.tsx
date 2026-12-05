@@ -1,5 +1,5 @@
 import { OrganismoEstado } from "../../../../core/entities/organismosEstado.entity";
-import { CardDescription, DashboardItemCard } from "../../internal-shell";
+import { CARD_LINK_CLASS, CardDescription, DashboardItemCard } from "../../internal-shell";
 
 interface Props {
   organismo: OrganismoEstado;
@@ -42,7 +42,7 @@ export const ItemOrganismosEstados = ({ organismo, id, onDelete, canDelete = tru
           href={organismo.enlaces}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[color:var(--color-brand)] underline decoration-[color:var(--color-border)] underline-offset-4 transition hover:opacity-80"
+          className={CARD_LINK_CLASS}
         >
           {organismo.enlaces}
         </a>
