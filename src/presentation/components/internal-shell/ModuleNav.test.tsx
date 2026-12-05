@@ -55,6 +55,17 @@ describe("ModuleNav", () => {
     expect(list?.className).toContain("lg:overflow-visible");
   });
 
+  it("snaps the strip chip by chip and releases the snapping in the side column", () => {
+    const { container } = renderNav("/Home/modulo-a");
+
+    expect(container.querySelector("ul")?.className).toContain("snap-x");
+    expect(container.querySelector("ul")?.className).toContain("lg:snap-none");
+
+    const items = Array.from(container.querySelectorAll("li"));
+    expect(items).toHaveLength(MODULES.length);
+    items.forEach((item) => expect(item.className).toContain("snap-start"));
+  });
+
   it("paints the current module with the brand color", () => {
     renderNav("/Home/modulo-a");
 

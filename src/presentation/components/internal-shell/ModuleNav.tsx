@@ -25,9 +25,9 @@ interface ModuleNavProps {
 export const ModuleNav = ({ modules, basePath }: ModuleNavProps) => {
   return (
     <nav aria-label="Módulos internos">
-      <ul className="scroll-strip -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+      <ul className="scroll-strip -mx-4 flex snap-x gap-2 overflow-x-auto px-4 lg:mx-0 lg:snap-none lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
         {modules.map((module) => (
-          <li key={module.slug} className="shrink-0 lg:shrink">
+          <li key={module.slug} className="shrink-0 snap-start lg:shrink">
             <NavLink
               to={`${basePath}/${module.slug}`}
               end
