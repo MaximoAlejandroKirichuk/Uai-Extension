@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { ArcapTraceable } from "../../../core/entities/arcap.entity";
-import { DashboardItemCard } from "./DashboardItemCard";
+import { CardDescription, DashboardItemCard } from "./DashboardItemCard";
 import {
   dedupeSegments,
   describeLinkStatus,
@@ -118,7 +118,7 @@ export const ArcapRecordCard = ({
         </div>
       ) : null}
 
-      {hasText(leadText) ? <p>{leadText}</p> : null}
+      {hasText(leadText) ? <CardDescription>{leadText}</CardDescription> : null}
 
       {isBare ? (
         <p className="text-xs">

@@ -1,5 +1,5 @@
 import { Plataforma } from "../../../../core/entities/plataformas.entity";
-import { DashboardItemCard } from "../../internal-shell";
+import { CardDescription, DashboardItemCard } from "../../internal-shell";
 
 interface Props {
   plataforma: Plataforma;
@@ -16,7 +16,7 @@ export const ItemPlataforma = ({ plataforma, id, onDelete, canDelete = true }: P
       onDelete={() => onDelete(id)}
       canDelete={canDelete}
     >
-      <p>{plataforma.descripcion}</p>
+      <CardDescription>{plataforma.descripcion}</CardDescription>
 
       {plataforma.contacto ? (
         <p>

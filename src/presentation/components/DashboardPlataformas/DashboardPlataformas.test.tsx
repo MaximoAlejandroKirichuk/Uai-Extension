@@ -99,7 +99,7 @@ describe("DashboardPlataformas", () => {
     render(<DashboardPlataformas />);
 
     expect(screen.getByRole("heading", { name: /dashboard de plataformas/i })).toBeInTheDocument();
-    expect(screen.getByText(/1 registros/i)).toBeInTheDocument();
+    expect(screen.getByText(/^1 registro$/)).toBeInTheDocument();
   });
 
   it("uses the shared realtime and delete hook contracts", () => {
@@ -131,7 +131,7 @@ describe("DashboardPlataformas", () => {
 
     render(<DashboardPlataformas />);
 
-    expect(screen.getByRole("heading", { name: /cargando contenido/i })).toBeInTheDocument();
+    expect(screen.getByText(/cargando registros/i)).toBeInTheDocument();
   });
 
   it("renders the empty state when there are no records", () => {

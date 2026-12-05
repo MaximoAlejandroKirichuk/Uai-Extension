@@ -31,7 +31,7 @@ describe("DashboardEventos", () => {
     renderDashboard();
 
     expect(screen.getByRole("heading", { name: /panel de eventos/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /cargando contenido/i })).toBeInTheDocument();
+    expect(screen.getByText(/cargando eventos/i)).toBeInTheDocument();
   });
 
   it("renders the error state without stack traces", () => {

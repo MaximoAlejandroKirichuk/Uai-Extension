@@ -20,6 +20,24 @@ const StateShell = ({ title, description, children }: AsyncStateProps) => {
   );
 };
 
+/** An empty tray: the list exists and holds nothing, which is not an error. */
+const EmptyIcon = () => (
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-6 w-6"
+  >
+    <path d="M4 13h3l1.5 2.5h7L17 13h3" />
+    <path d="M4 13 6.5 5.5A1 1 0 0 1 7.45 5h9.1a1 1 0 0 1 .95.68L20 13v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4Z" />
+  </svg>
+);
+
 export const LoadingState = () => {
   return (
     <StateShell
@@ -37,8 +55,8 @@ export const LoadingState = () => {
 export const EmptyState = ({ title, description }: AsyncStateProps) => {
   return (
     <StateShell title={title} description={description}>
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-surface-muted)] text-lg font-semibold text-[color:var(--color-brand)]">
-        •
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-surface-muted)] text-[color:var(--color-brand)]">
+        <EmptyIcon />
       </div>
     </StateShell>
   );

@@ -1,5 +1,5 @@
 import { Universidad } from "../../../../core/entities/universidad.entity";
-import { DashboardItemCard } from "../../internal-shell";
+import { CardDescription, DashboardItemCard } from "../../internal-shell";
 
 interface Props {
   uni: Universidad;
@@ -50,9 +50,7 @@ export const ItemUniversidad = ({ uni, id, onDelete, canDelete = true }: Props) 
         </>
       }
     >
-      <p>
-        {uni.descripcion}
-      </p>
+      <CardDescription>{uni.descripcion}</CardDescription>
 
       {uni.contacto && (
         <p className="text-[color:var(--color-text)]">

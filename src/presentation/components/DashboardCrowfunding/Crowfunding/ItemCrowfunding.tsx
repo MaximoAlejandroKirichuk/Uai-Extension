@@ -1,5 +1,5 @@
 import { Crowfunding } from "../../../../core/entities/crowfunding.entity";
-import { DashboardItemCard } from "../../internal-shell";
+import { CardDescription, DashboardItemCard } from "../../internal-shell";
 
 interface Props {
   crowfunding: Crowfunding;
@@ -16,7 +16,7 @@ export const ItemCrowfunding = ({ crowfunding, id, onDelete, canDelete = true }:
       onDelete={() => onDelete(id)}
       canDelete={canDelete}
     >
-      <p>{crowfunding.descripcion}</p>
+      <CardDescription>{crowfunding.descripcion}</CardDescription>
 
       {crowfunding.contacto && (
         <p className="text-[color:var(--color-text)]">

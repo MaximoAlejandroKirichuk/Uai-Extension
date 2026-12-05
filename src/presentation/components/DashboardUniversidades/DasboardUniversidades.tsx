@@ -11,9 +11,11 @@ import { ItemUniversidad } from "./Universidades/ItemUniversidad";
 import { useRealtimeList } from "../../../hooks/useRealtimeList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
+  CARD_GRID_CLASS,
+  CardGridSkeleton,
   EmptyState,
   ErrorState,
-  LoadingState,
+  RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
 import { ConfirmAction } from "../confirmation";
@@ -73,9 +75,7 @@ export const DashboardUniversidades = ({ canWrite = true }: DashboardUniversidad
         title="Panel de universidades"
         description="Revise el conjunto de datos de universidades actual, refine la lista con filtros y use la confirmación para las eliminaciones."
         actions={
-          <div className="rounded-full border border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]">
-            {universidades?.length ?? 0} registros
-          </div>
+          <RecordCountChip total={universidades?.length ?? 0} visible={universidadesFiltradas.length} />
         }
       />
 
@@ -114,7 +114,7 @@ export const DashboardUniversidades = ({ canWrite = true }: DashboardUniversidad
 
         <div className="mt-6">
           {loading ? (
-            <LoadingState />
+            <CardGridSkeleton />
           ) : error ? (
             <ErrorState
               title="No se pudieron cargar las universidades"
@@ -130,7 +130,7 @@ export const DashboardUniversidades = ({ canWrite = true }: DashboardUniversidad
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className={CARD_GRID_CLASS}>
               {universidadesFiltradas.map((uni: Universidad) => (
                 <ItemUniversidad
                   id={uni.id!}
