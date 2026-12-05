@@ -77,6 +77,16 @@ describe("DeleteIconButton", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("shows the warning to the keyboard, and not to a finger that already left", () => {
+    render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
+
+    const tooltip = screen.getByRole("tooltip");
+    // The button keeps the focus after a confirmation dialog hands it back, so
+    // plain focus-within left the warning on screen after a tap on a phone.
+    expect(tooltip.className).toContain("group-has-[:focus-visible]:opacity-100");
+    expect(tooltip.className).not.toContain("group-focus-within");
+  });
+
   it("keeps the delete button at the smallest size a thumb can hit", () => {
     render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
 

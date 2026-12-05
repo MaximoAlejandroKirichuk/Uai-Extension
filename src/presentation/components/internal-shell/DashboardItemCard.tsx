@@ -240,10 +240,15 @@ export const DeleteIconButton = ({ label, onClick }: DeleteIconButtonProps) => {
       >
         <TrashIcon />
       </button>
+      {/* `group-focus-within` also answered a tap: the button keeps the focus
+          after the confirmation dialog hands it back, so on a phone the
+          warning stayed on screen over the next card until something else was
+          touched. Asking for `:focus-visible` instead shows it to the keyboard,
+          which is who it was for, and to nobody else. */}
       <span
         id={descriptionId}
         role="tooltip"
-        className="pointer-events-none absolute right-0 top-12 z-10 w-48 rounded-2xl border border-[color:var(--color-danger)]/20 bg-[var(--color-danger)] px-3 py-2 text-xs font-semibold leading-5 text-white opacity-0 shadow-lg transition duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute right-0 top-12 z-10 w-48 rounded-2xl border border-[color:var(--color-danger)]/20 bg-[var(--color-danger)] px-3 py-2 text-xs font-semibold leading-5 text-white opacity-0 shadow-lg transition duration-200 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
       >
         Borra para siempre este registro.
       </span>
