@@ -77,6 +77,14 @@ describe("DeleteIconButton", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps the delete button at the smallest size a thumb can hit", () => {
+    render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
+
+    const button = screen.getByRole("button", { name: "Eliminar registro" });
+    expect(button.className).toContain("h-11");
+    expect(button.className).toContain("w-11");
+  });
+
   it("draws the delete icon instead of an emoji glyph", () => {
     render(<DeleteIconButton label="Eliminar registro" onClick={vi.fn()} />);
 

@@ -99,7 +99,7 @@ const EventCard = ({ event }: { event: ApiEvent }) => (
 
     <Link
       to={`/Home/eventos/${event.id}`}
-      className="mx-5 mb-5 inline-flex justify-center rounded-full bg-[var(--color-brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
+      className="mx-5 mb-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-[color:var(--color-focus)]/15"
     >
       Ver detalle
     </Link>
