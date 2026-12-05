@@ -41,8 +41,9 @@ describe("Login", () => {
   it("submits through the form path", () => {
     render(<Login />);
 
-    const form = screen.getByRole("button", { name: /login/i }).closest("form");
-    expect(screen.getByRole("button", { name: /login/i })).toHaveAttribute("type", "submit");
+    const submit = screen.getByRole("button", { name: "Ingresar" });
+    const form = submit.closest("form");
+    expect(submit).toHaveAttribute("type", "submit");
     expect(form).not.toBeNull();
 
     fireEvent.submit(form as HTMLFormElement);
@@ -64,7 +65,7 @@ describe("Login", () => {
 
     render(<Login />);
 
-    expect(screen.getByRole("button", { name: /ingresando/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Ingresando..." })).toBeDisabled();
     expect(screen.getByRole("alert")).toHaveTextContent(/credenciales incorrectas/i);
   });
 
@@ -105,8 +106,8 @@ describe("Login", () => {
 
     render(<Login />);
 
-    expect(screen.getByRole("button", { name: /ingresando como invitado/i })).toBeDisabled();
-    expect(screen.getByRole("button", { name: /login/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Ingresando como invitado..." })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Ingresar" })).toBeDisabled();
     expect(screen.getByRole("alert")).toHaveTextContent(/acceso invitado/i);
   });
 
@@ -127,9 +128,75 @@ describe("Login", () => {
 
     expect(screen.getByLabelText("Email").className).toContain("min-h-11");
     expect(screen.getByLabelText("Password").className).toContain("min-h-11");
-    expect(screen.getByRole("button", { name: /login/i }).className).toContain("min-h-11");
+    expect(screen.getByRole("button", { name: "Ingresar" }).className).toContain("min-h-11");
     expect(
       screen.getByRole("button", { name: /continuar como invitado/i }).className,
     ).toContain("min-h-11");
+  });
+  it("identifies the product in the heading", () => {
+    render(<Login />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Extensión UAI" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /iniciar sesión/i })).toBeInTheDocument();
+  });
+
+  it("dresses the actions with the brand tokens and ranks them", () => {
+    render(<Login />);
+
+    const submit = screen.getByRole("button", { name: "Ingresar" });
+    const guest = screen.getByRole("button", { name: "Continuar como invitado" });
+
+    expect(submit.className).toContain("bg-[var(--color-brand)]");
+    expect(guest.className).not.toContain("bg-[var(--color-brand)]");
+    expect(guest.className).toContain("border-[color:var(--color-border)]");
+    expect(`${submit.className} ${guest.className}`).not.toContain("indigo");
+  });
+
+  it("announces that the guest access is read only", () => {
+    render(<Login />);
+
+    const guest = screen.getByRole("button", { name: "Continuar como invitado" });
+    const noteId = guest.getAttribute("aria-describedby");
+
+    expect(noteId).toBeTruthy();
+    expect(document.getElementById(noteId as string)).toHaveTextContent(/solo lectura/i);
+  });
+
+  it("reserves the feedback space so the form never jumps", () => {
+    const { container } = render(<Login />);
+
+    const slot = container.querySelector(".min-h-14");
+
+    expect(slot).not.toBeNull();
+    expect(slot).toBeEmptyDOMElement();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("renders both sign-in failures through the same feedback slot", () => {
+    useAuthState = {
+      ...useAuthState,
+      error: "Credenciales incorrectas. Por favor, intentá de nuevo.",
+    };
+
+    const { container: credentialRender } = render(<Login />);
+    const credentialAlert = screen.getByRole("alert");
+
+    expect(credentialAlert.className).toContain("text-[color:var(--color-danger)]");
+    expect(credentialAlert.parentElement).toBe(credentialRender.querySelector(".min-h-14"));
+
+    const credentialClassName = credentialAlert.className;
+    cleanup();
+
+    useAuthState = {
+      ...useAuthState,
+      error: null,
+      guestError: "No pudimos iniciar el acceso invitado. Por favor, intentá de nuevo.",
+    };
+
+    render(<Login />);
+    const guestAlert = screen.getByRole("alert");
+
+    expect(guestAlert).toHaveTextContent(/acceso invitado/i);
+    expect(guestAlert.className).toBe(credentialClassName);
   });
 });
