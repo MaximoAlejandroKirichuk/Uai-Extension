@@ -6,7 +6,7 @@ import { CardDescription, DashboardItemCard, DeleteIconButton } from "./Dashboar
 // jsdom lays nothing out, so the card can never measure its own body. These
 // stubs stand in for the one comparison it makes: the natural height of the
 // content against the height the collapsed box allows.
-const heightProperties = ["offsetHeight", "clientHeight"] as const;
+const heightProperties = ["offsetHeight", "clientHeight", "scrollHeight"] as const;
 const originalHeights = new Map(
   heightProperties.map((property) => [
     property,
@@ -14,7 +14,16 @@ const originalHeights = new Map(
   ])
 );
 
-const stubHeights = ({ content, box }: { content: number; box: number }) => {
+const stubHeights = ({
+  content,
+  box,
+  scroll = 0,
+}: {
+  content: number;
+  box: number;
+  /** Natural height of a clamped paragraph, which reports its own overflow. */
+  scroll?: number;
+}) => {
   Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
     configurable: true,
     value: content,
@@ -22,6 +31,10 @@ const stubHeights = ({ content, box }: { content: number; box: number }) => {
   Object.defineProperty(HTMLElement.prototype, "clientHeight", {
     configurable: true,
     value: box,
+  });
+  Object.defineProperty(HTMLElement.prototype, "scrollHeight", {
+    configurable: true,
+    value: scroll,
   });
 };
 
@@ -148,6 +161,25 @@ describe("DashboardItemCard body height", () => {
     await user.click(screen.getByRole("button", { name: /ver más/i }));
 
     expect(screen.getByText("Una descripción de quince líneas")).not.toHaveClass("line-clamp-3");
+  });
+
+  it("offers to expand when only the description clamp is hiding text", async () => {
+    const user = userEvent.setup();
+
+    // The clamp hides the overflow inside the paragraph, so the body around it
+    // fits the height it is allowed. Measuring the body alone reported that
+    // nothing was hidden and left the clamped lines unreachable.
+    stubHeights({ content: 120, box: 120, scroll: 420 });
+
+    renderCard(<CardDescription>Una descripción de quince líneas</CardDescription>);
+
+    const toggle = screen.getByRole("button", { name: /ver más/i });
+
+    await user.click(toggle);
+
+    expect(screen.getByText("Una descripción de quince líneas")).not.toHaveClass(
+      "line-clamp-3"
+    );
   });
 
   it("keeps the clipped text in the document, so it stays searchable and copyable", () => {

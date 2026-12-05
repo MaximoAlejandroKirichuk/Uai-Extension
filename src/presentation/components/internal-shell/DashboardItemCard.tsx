@@ -1,8 +1,10 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -18,8 +20,17 @@ const FOCUS_RING =
  */
 const COLLAPSED_BODY_CLASS = "max-h-48 overflow-hidden";
 
-/** Whether the surrounding card is currently expanded. */
-const CardBodyContext = createContext(false);
+interface CardBodyState {
+  /** Whether the surrounding card is currently expanded. */
+  expanded: boolean;
+  /** Tells the card that the clamp is hiding part of the description. */
+  reportClipped: (clipped: boolean) => void;
+}
+
+const CardBodyContext = createContext<CardBodyState>({
+  expanded: false,
+  reportClipped: () => {},
+});
 
 /**
  * Lead paragraph of a card.
@@ -28,11 +39,46 @@ const CardBodyContext = createContext(false);
  * is expanded, so a fifteen-line description reads as a summary first. Each
  * card decides where its description goes, which keeps the badge or the field
  * that belongs above it in place.
+ *
+ * The clamp hides the overflow inside this paragraph, where the card cannot
+ * see it: the body around it ends up shorter than the height it is allowed, so
+ * measuring the body alone would report that everything fits and would leave
+ * the clamped text with no way to be read. The paragraph reports its own
+ * overflow instead.
  */
 export const CardDescription = ({ children }: { children: ReactNode }) => {
-  const expanded = useContext(CardBodyContext);
+  const { expanded, reportClipped } = useContext(CardBodyContext);
+  const paragraphRef = useRef<HTMLParagraphElement>(null);
 
-  return <p className={expanded ? undefined : "line-clamp-3"}>{children}</p>;
+  useLayoutEffect(() => {
+    const paragraph = paragraphRef.current;
+
+    // An expanded paragraph is its own full height, so it would always report
+    // that it fits. Keep the last reading taken while it was clamped.
+    if (!paragraph || expanded) {
+      return;
+    }
+
+    const measure = () =>
+      reportClipped(paragraph.scrollHeight > paragraph.clientHeight + 1);
+
+    measure();
+
+    if (typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(paragraph);
+
+    return () => observer.disconnect();
+  }, [expanded, reportClipped]);
+
+  return (
+    <p ref={paragraphRef} className={expanded ? undefined : "line-clamp-3"}>
+      {children}
+    </p>
+  );
 };
 
 interface DashboardItemCardProps {
@@ -56,7 +102,23 @@ export const DashboardItemCard = ({
   const clipRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
-  const [isClipped, setIsClipped] = useState(false);
+  const [bodyClipped, setBodyClipped] = useState(false);
+  const [descriptionClipped, setDescriptionClipped] = useState(false);
+
+  // Either the body as a whole runs past the height it is allowed, or the
+  // clamp inside the description is holding lines back. Both hide text, and
+  // both are undone by the same control.
+  const isClipped = bodyClipped || descriptionClipped;
+
+  const reportClipped = useCallback(
+    (clipped: boolean) => setDescriptionClipped(clipped),
+    []
+  );
+
+  const bodyState = useMemo<CardBodyState>(
+    () => ({ expanded, reportClipped }),
+    [expanded, reportClipped]
+  );
 
   useLayoutEffect(() => {
     const clip = clipRef.current;
@@ -69,7 +131,7 @@ export const DashboardItemCard = ({
       return;
     }
 
-    const measure = () => setIsClipped(content.offsetHeight > clip.clientHeight + 1);
+    const measure = () => setBodyClipped(content.offsetHeight > clip.clientHeight + 1);
 
     measure();
 
@@ -94,7 +156,7 @@ export const DashboardItemCard = ({
         {canDelete ? <DeleteIconButton label={deleteLabel} onClick={onDelete} /> : null}
       </div>
 
-      <CardBodyContext.Provider value={expanded}>
+      <CardBodyContext.Provider value={bodyState}>
         <div className="relative">
           <div id={bodyId} ref={clipRef} className={expanded ? undefined : COLLAPSED_BODY_CLASS}>
             <div
@@ -105,7 +167,7 @@ export const DashboardItemCard = ({
             </div>
           </div>
 
-          {isClipped && !expanded ? (
+          {bodyClipped && !expanded ? (
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent"
