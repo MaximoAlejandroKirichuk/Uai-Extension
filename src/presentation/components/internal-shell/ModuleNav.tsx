@@ -1,4 +1,6 @@
-import { NavLink } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { scrollIntoViewWithMotionPreference } from "./scrollMotion";
 
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
@@ -23,9 +25,29 @@ interface ModuleNavProps {
  * the top of the viewport; from `lg` it is a persistent side column.
  */
 export const ModuleNav = ({ modules, basePath }: ModuleNavProps) => {
+  const { pathname } = useLocation();
+  const stripRef = useRef<HTMLUListElement>(null);
+
+  // Nine of the ten modules start off-screen on a phone, so the chip of the
+  // module that is open has to be brought back into the strip: opening one from
+  // the far end otherwise leaves the reader looking at a strip that shows no
+  // active chip at all. `block: "nearest"` keeps this to the horizontal axis,
+  // so bringing a chip back never scrolls the page away from the records.
+  useEffect(() => {
+    const activeChip = stripRef.current?.querySelector('[aria-current="page"]');
+
+    scrollIntoViewWithMotionPreference(activeChip, {
+      inline: "center",
+      block: "nearest",
+    });
+  }, [pathname]);
+
   return (
     <nav aria-label="Módulos internos">
-      <ul className="scroll-strip -mx-4 flex snap-x gap-2 overflow-x-auto px-4 lg:mx-0 lg:snap-none lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+      <ul
+        ref={stripRef}
+        className="scroll-strip -mx-4 flex snap-x gap-2 overflow-x-auto px-4 lg:mx-0 lg:snap-none lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0"
+      >
         {modules.map((module) => (
           <li key={module.slug} className="shrink-0 snap-start lg:shrink">
             <NavLink

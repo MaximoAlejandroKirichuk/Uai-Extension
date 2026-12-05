@@ -1,9 +1,14 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ModuleNav, type ModuleNavItem } from "./ModuleNav";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  // jsdom ships no `scrollIntoView`, so a test that installs one has to take
+  // it away again: left behind, it would answer for every later suite.
+  delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+});
 
 const MODULES: ModuleNavItem[] = [
   { slug: "modulo-a", label: "Módulo A" },
@@ -95,6 +100,19 @@ describe("ModuleNav", () => {
 
     expect(screen.getByRole("link", { name: /módulo a/i }).className).toContain(
       "bg-[var(--color-brand)]"
+    );
+  });
+
+  it("brings the chip of the open module into the strip without scrolling the page", () => {
+    const scrollIntoView = vi.fn();
+    // jsdom implements no scrolling at all, so the strip reports what it asked
+    // for instead of where it ended up.
+    Element.prototype.scrollIntoView = scrollIntoView;
+
+    renderNav("/Home/modulo-c");
+
+    expect(scrollIntoView).toHaveBeenCalledWith(
+      expect.objectContaining({ inline: "center", block: "nearest" })
     );
   });
 });

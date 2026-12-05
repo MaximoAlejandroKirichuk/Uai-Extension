@@ -32,6 +32,7 @@ export const Home = () => {
       title="Portal interno institucional"
       description="Seleccione un módulo para trabajar con las superficies internas actuales."
       navigation={<ModuleNav modules={HOME_MODULES} basePath={HOME_BASE_PATH} />}
+      contentKey={activeModule.slug}
     >
       <div className="space-y-6">
         {isReadOnlySession ? (

@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { SessionSummary } from "./SessionSummary";
+import { scrollIntoViewWithMotionPreference } from "./scrollMotion";
 
 interface InternalPortalShellProps {
   title: string;
@@ -9,6 +10,14 @@ interface InternalPortalShellProps {
    * below it, so the shell never pushes the content under the fold.
    */
   navigation?: ReactNode;
+  /**
+   * Identifies what the content area is showing, usually the slug of the open
+   * module. When it changes the shell brings the content back to the top: on a
+   * phone the records of the previous module have usually been scrolled
+   * through, and the next module would otherwise open halfway down its list.
+   * Left out, the content area is never scrolled on its own.
+   */
+  contentKey?: string;
   children: ReactNode;
 }
 
@@ -24,8 +33,24 @@ export const InternalPortalShell = ({
   title,
   description,
   navigation,
+  contentKey,
   children,
 }: InternalPortalShellProps) => {
+  const mainRef = useRef<HTMLElement>(null);
+  // Seeded with the first value, so the shell does not scroll the page on the
+  // first paint: a reader who opened a deep link should land where the link
+  // points, not be moved past the header.
+  const shownKey = useRef(contentKey);
+
+  useEffect(() => {
+    if (shownKey.current === contentKey) {
+      return;
+    }
+
+    shownKey.current = contentKey;
+    scrollIntoViewWithMotionPreference(mainRef.current, { block: "start" });
+  }, [contentKey]);
+
   return (
     <div className="min-h-viewport bg-[var(--color-surface)] text-[color:var(--color-text)]">
       <header className="border-b border-[color:var(--color-border)] bg-[var(--color-surface-elevated)]">
@@ -64,7 +89,9 @@ export const InternalPortalShell = ({
 
         {/* The sticky band covers the first ~60px of the viewport on a phone,
             so anything scrolled to the top of the page has to stop below it. */}
-        <main className="min-w-0 flex-1 scroll-mt-20 lg:scroll-mt-6">{children}</main>
+        <main ref={mainRef} className="min-w-0 flex-1 scroll-mt-20 lg:scroll-mt-6">
+          {children}
+        </main>
       </div>
     </div>
   );
