@@ -37,7 +37,11 @@ export const InternalPortalShell = ({
             <h1 className="text-lg font-semibold tracking-tight text-[color:var(--color-text)] sm:text-xl">
               {title}
             </h1>
-            <p className="max-w-2xl text-sm leading-5 text-[color:var(--color-text-muted)]">
+            {/* Three lines of standing explanation on a 375px screen push the
+                first record under the fold, and they say the same thing on
+                every module. The title and the strip carry the orientation on a
+                phone; the sentence returns as soon as there is room for it. */}
+            <p className="hidden max-w-2xl text-sm leading-5 text-[color:var(--color-text-muted)] sm:block">
               {description}
             </p>
           </div>

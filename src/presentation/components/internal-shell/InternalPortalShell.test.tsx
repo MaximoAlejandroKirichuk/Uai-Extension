@@ -85,6 +85,18 @@ describe("InternalPortalShell", () => {
     expect(body.className).toContain("lg:flex-row");
   });
 
+  it("holds the standing description back until there is room for it", () => {
+    render(
+      <InternalPortalShell title="Portal" description="Descripción">
+        <div>Contenido</div>
+      </InternalPortalShell>
+    );
+
+    const paragraph = screen.getByText(/descripción/i);
+    expect(paragraph.className).toContain("hidden");
+    expect(paragraph.className).toContain("sm:block");
+  });
+
   it("pins the navigation to the top of the viewport under the dialog layer", () => {
     render(
       <InternalPortalShell
