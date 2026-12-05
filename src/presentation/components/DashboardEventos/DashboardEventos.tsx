@@ -77,7 +77,7 @@ const formatDate = (value: string | null) => {
 };
 
 const EventCard = ({ event }: { event: ApiEvent }) => (
-  <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+  <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5">
     <div className="flex flex-1 flex-col gap-5 p-5">
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">

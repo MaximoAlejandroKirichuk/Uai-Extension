@@ -44,9 +44,12 @@ export const LoadingState = () => {
       title="Cargando contenido"
       description="Espere mientras se prepara la vista actual."
     >
+      {/* The ring reads as a spinner standing still -- the brand arc on the
+          muted circle -- so a reader who asked for less movement still sees
+          that something is in flight, without anything turning. */}
       <span
         aria-hidden="true"
-        className="h-10 w-10 animate-spin rounded-full border-4 border-[color:var(--color-border)] border-t-[color:var(--color-brand)]"
+        className="h-10 w-10 rounded-full border-4 border-[color:var(--color-border)] border-t-[color:var(--color-brand)] motion-safe:animate-spin"
       />
     </StateShell>
   );

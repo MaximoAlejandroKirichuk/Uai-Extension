@@ -148,7 +148,7 @@ export const DashboardItemCard = ({
   }, [expanded]);
 
   return (
-    <article className="flex h-full min-w-0 flex-col rounded-[1.5rem] [overflow-wrap:anywhere] border border-[color:var(--color-border)] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="flex h-full min-w-0 flex-col rounded-[1.5rem] [overflow-wrap:anywhere] border border-[color:var(--color-border)] bg-white p-5 shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5">
       <div className="mb-3 flex items-start justify-between gap-4">
         <h2 className="text-lg font-semibold tracking-tight text-[color:var(--color-text)]">
           {title}
@@ -233,7 +233,7 @@ export const DeleteIconButton = ({ label, onClick }: DeleteIconButtonProps) => {
     <span className="group relative inline-flex shrink-0">
       <button
         type="button"
-        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--color-danger)]/30 bg-[color:var(--color-danger)]/10 text-[color:var(--color-danger)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[var(--color-danger)] hover:text-white hover:shadow-md ${FOCUS_RING}`}
+        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--color-danger)]/30 bg-[color:var(--color-danger)]/10 text-[color:var(--color-danger)] shadow-sm transition duration-200 hover:bg-[var(--color-danger)] hover:text-white hover:shadow-md motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105 ${FOCUS_RING}`}
         onClick={onClick}
         aria-label={label}
         aria-describedby={descriptionId}
