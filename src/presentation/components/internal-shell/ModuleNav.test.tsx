@@ -40,6 +40,30 @@ describe("ModuleNav", () => {
     expect(screen.getByRole("link", { name: /módulo a/i })).not.toHaveAttribute("aria-current");
   });
 
+  it("marks the current module with more than its colour", () => {
+    renderNav("/Home/modulo-a");
+
+    const current = screen.getByRole("link", { name: /módulo a/i });
+    const other = screen.getByRole("link", { name: /módulo b/i });
+
+    // A heavier label and a leading dot, so the open module still reads as the
+    // open one without telling the brand fill from the muted text.
+    expect(current.className).toContain("font-semibold");
+    expect(other.className).toContain("font-medium");
+    expect(other.className).not.toContain("font-semibold");
+    expect(current.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+    expect(other.querySelector('[aria-hidden="true"]')).toBeNull();
+  });
+
+  it("does not let the dot reach the accessible name of the chip", () => {
+    renderNav("/Home/modulo-a");
+
+    expect(screen.getByRole("link", { name: "Módulo A" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+  });
+
   it("drops the repeated module eyebrow", () => {
     renderNav("/Home/modulo-a");
 

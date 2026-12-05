@@ -32,14 +32,29 @@ export const ModuleNav = ({ modules, basePath }: ModuleNavProps) => {
               to={`${basePath}/${module.slug}`}
               end
               className={({ isActive }) =>
-                `flex min-h-11 items-center rounded-full px-4 py-2.5 text-sm font-medium whitespace-nowrap transition lg:w-full lg:whitespace-normal lg:rounded-xl lg:py-2 ${FOCUS_RING} ${
+                `flex min-h-11 items-center rounded-full px-4 py-2.5 text-sm whitespace-nowrap transition lg:w-full lg:whitespace-normal lg:rounded-xl lg:py-2 ${FOCUS_RING} ${
                   isActive
-                    ? "bg-[var(--color-brand)] text-[color:var(--color-brand-contrast)]"
-                    : "text-[color:var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[color:var(--color-text)]"
+                    ? "font-semibold bg-[var(--color-brand)] text-[color:var(--color-brand-contrast)]"
+                    : "font-medium text-[color:var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[color:var(--color-text)]"
                 }`
               }
             >
-              {module.label}
+              {({ isActive }) => (
+                <>
+                  {/* The brand fill is the obvious mark of the open module, but
+                      it is the only one: a dot and a heavier label keep the
+                      chip readable where the fill is not, on a monochrome
+                      screen or for a reader who cannot separate the two
+                      colours. */}
+                  {isActive ? (
+                    <span
+                      aria-hidden="true"
+                      className="mr-2 size-1.5 shrink-0 rounded-full bg-current"
+                    />
+                  ) : null}
+                  {module.label}
+                </>
+              )}
             </NavLink>
           </li>
         ))}
