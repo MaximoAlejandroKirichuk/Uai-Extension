@@ -48,12 +48,19 @@ export const InternalPortalShell = ({
 
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:gap-8 lg:px-8 lg:py-6">
         {navigation ? (
-          <div className="lg:w-60 lg:shrink-0 lg:self-start lg:sticky lg:top-6">
+          // Sticky at both ends, for the same reason: the way between modules
+          // stays reachable without scrolling back up. The band is full-bleed
+          // and painted with the page surface so the titles of the records
+          // cannot be read through it, and it sits under the dialogs (`z-50`)
+          // and the floating add button (`z-40`).
+          <div className="sticky top-0 z-30 -mx-4 bg-[var(--color-surface)] px-4 py-2 sm:-mx-6 sm:px-6 lg:top-6 lg:mx-0 lg:w-60 lg:shrink-0 lg:self-start lg:px-0 lg:py-0">
             {navigation}
           </div>
         ) : null}
 
-        <main className="min-w-0 flex-1">{children}</main>
+        {/* The sticky band covers the first ~60px of the viewport on a phone,
+            so anything scrolled to the top of the page has to stop below it. */}
+        <main className="min-w-0 flex-1 scroll-mt-20 lg:scroll-mt-6">{children}</main>
       </div>
     </div>
   );

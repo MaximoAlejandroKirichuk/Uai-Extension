@@ -85,6 +85,41 @@ describe("InternalPortalShell", () => {
     expect(body.className).toContain("lg:flex-row");
   });
 
+  it("pins the navigation to the top of the viewport under the dialog layer", () => {
+    render(
+      <InternalPortalShell
+        title="Portal"
+        description="Descripción"
+        navigation={<nav aria-label="Módulos internos">Nav</nav>}
+      >
+        <div>Contenido</div>
+      </InternalPortalShell>
+    );
+
+    const navigationSlot = screen.getByRole("navigation", { name: /módulos internos/i })
+      .parentElement as HTMLElement;
+
+    expect(navigationSlot.className).toContain("sticky");
+    expect(navigationSlot.className).toContain("top-0");
+    expect(navigationSlot.className).toContain("lg:top-6");
+    // Dialogs are `z-50` and the floating add button is `z-40`: the band has to
+    // stay under both, and opaque so no record title shows through it.
+    expect(navigationSlot.className).toContain("z-30");
+    expect(navigationSlot.className).toContain("bg-[var(--color-surface)]");
+  });
+
+  it("keeps the content clear of the pinned band when something scrolls to the top", () => {
+    const { container } = render(
+      <InternalPortalShell title="Portal" description="Descripción">
+        <div>Contenido</div>
+      </InternalPortalShell>
+    );
+
+    const main = container.querySelector("main") as HTMLElement;
+    expect(main.className).toContain("scroll-mt-20");
+    expect(main.className).toContain("lg:scroll-mt-6");
+  });
+
   it("keeps responsive padding classes for mobile and desktop", () => {
     const { container } = render(
       <InternalPortalShell title="Portal" description="Descripción">
