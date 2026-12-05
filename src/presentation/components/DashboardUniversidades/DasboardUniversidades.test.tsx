@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DashboardUniversidades } from "./DasboardUniversidades";
 import { fetchUniversidades, setError, setLoading } from "../../../store/slices/universidades/universidadesSlice";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 
 let mockState = {
   universidades: {
@@ -37,8 +37,8 @@ vi.mock("../../../hooks/hooks", () => ({
   useAppSelector: (selector: (state: typeof mockState) => unknown) => selector(mockState),
 }));
 
-vi.mock("../../../hooks/useRealtimeList", () => ({
-  useRealtimeList: vi.fn(),
+vi.mock("../../../hooks/useDirectoryList", () => ({
+  useDirectoryList: vi.fn(),
 }));
 
 vi.mock("../../../hooks/useDeleteConfirmation", () => ({
@@ -124,7 +124,7 @@ describe("DashboardUniversidades", () => {
   it("uses the shared realtime and delete hook contracts", () => {
     render(<DashboardUniversidades />);
 
-    expect(useRealtimeList).toHaveBeenCalledWith(
+    expect(useDirectoryList).toHaveBeenCalledWith(
       expect.objectContaining({
         path: "universidades",
         action: fetchUniversidades,

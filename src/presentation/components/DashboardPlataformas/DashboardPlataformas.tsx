@@ -8,7 +8,7 @@ import {
 } from "../../../store/slices/plataforma/plataforma";
 import { Plataforma } from "../../../core/entities/plataformas.entity";
 import { ItemPlataforma } from "./Plataformas/ItemPlataforma";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
   CARD_GRID_CLASS,
@@ -31,7 +31,7 @@ export const DashboardPlataformas = ({ canWrite = true }: DashboardPlataformasPr
 
   const [busqueda, setBusqueda] = useState("");
 
-  useRealtimeList<Plataforma>({
+  useDirectoryList<Plataforma>({
     path: "plataformas",
     action: fetchPlataformas,
     setLoadingAction: setLoading,

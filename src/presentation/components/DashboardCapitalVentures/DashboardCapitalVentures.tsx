@@ -8,7 +8,7 @@ import {
 import { CapitalVentures } from "../../../core/entities/capitalVentures.entity";
 import { useAppSelector } from "../../../hooks/hooks";
 import { ItemCapitalVenture } from "./CapitalVentures/ItemCapitalVentures";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
   CARD_GRID_CLASS,
@@ -31,7 +31,7 @@ export const DashboardCapitalVentures = ({ canWrite = true }: DashboardCapitalVe
 
   const [busqueda, setBusqueda] = useState<string>("");
 
-  useRealtimeList<CapitalVentures>({
+  useDirectoryList<CapitalVentures>({
     path: "capitalVentures",
     action: fetchCapitalVentures,
     setLoadingAction: setLoading,

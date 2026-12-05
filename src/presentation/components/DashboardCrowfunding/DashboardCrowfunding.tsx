@@ -8,7 +8,7 @@ import {
 import { Crowfunding } from "../../../core/entities/crowfunding.entity";
 import { useAppSelector } from "../../../hooks/hooks";
 import { ItemCrowfunding } from "./Crowfunding/ItemCrowfunding";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
   CARD_GRID_CLASS,
@@ -31,7 +31,7 @@ export const DashboardCrowfunding = ({ canWrite = true }: DashboardCrowfundingPr
 
   const [busqueda, setBusqueda] = useState<string>("");
 
-  useRealtimeList<Crowfunding>({
+  useDirectoryList<Crowfunding>({
     path: "crowfundings",
     action: fetchCrowfundings,
     setLoadingAction: setLoading,

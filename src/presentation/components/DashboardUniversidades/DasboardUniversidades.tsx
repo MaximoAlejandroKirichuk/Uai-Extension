@@ -8,7 +8,7 @@ import {
 import { Universidad } from "../../../core/entities/universidad.entity";
 import { useAppSelector } from "../../../hooks/hooks";
 import { ItemUniversidad } from "./Universidades/ItemUniversidad";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
   CARD_GRID_CLASS,
@@ -32,7 +32,7 @@ export const DashboardUniversidades = ({ canWrite = true }: DashboardUniversidad
   const [busqueda, setBusqueda] = useState<string>("");
   const [filtroRed, setFiltroRed] = useState<string>("");
 
-  useRealtimeList<Universidad>({
+  useDirectoryList<Universidad>({
     path: "universidades",
     action: fetchUniversidades,
     setLoadingAction: setLoading,

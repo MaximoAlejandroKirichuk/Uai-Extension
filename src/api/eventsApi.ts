@@ -1,4 +1,5 @@
 import type { ApiEvent } from "../core/entities/eventoEndeavor.entity";
+import { resolveApiBaseUrl } from "./baseUrl";
 
 export class EventsApiError extends Error {
   constructor(
@@ -11,13 +12,13 @@ export class EventsApiError extends Error {
 }
 
 const getBaseUrl = () => {
-  const baseUrl = import.meta.env.VITE_API_URL;
+  const baseUrl = resolveApiBaseUrl();
 
   if (!baseUrl) {
     throw new EventsApiError("VITE_API_URL is not configured.");
   }
 
-  return baseUrl.replace(/\/+$/, "").replace(/\/api$/i, "");
+  return baseUrl;
 };
 
 const readJson = async <T>(path: string): Promise<T> => {

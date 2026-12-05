@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DashboardCrowfunding } from "./DashboardCrowfunding";
 import { fetchCrowfundings, setError, setLoading } from "../../../store/slices/crowfunding/crowfundingSlice";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 
 const { useDeleteConfirmationMock } = vi.hoisted(() => ({
@@ -46,8 +46,8 @@ vi.mock("../../../hooks/hooks", () => ({
   useAppSelector: (selector: (state: typeof mockState) => unknown) => selector(mockState),
 }));
 
-vi.mock("../../../hooks/useRealtimeList", () => ({
-  useRealtimeList: vi.fn(),
+vi.mock("../../../hooks/useDirectoryList", () => ({
+  useDirectoryList: vi.fn(),
 }));
 
 vi.mock("../../../hooks/useDeleteConfirmation", () => ({
@@ -97,7 +97,7 @@ describe("DashboardCrowfunding", () => {
   it("uses the shared realtime and delete hook contracts", () => {
     render(<DashboardCrowfunding />);
 
-    expect(useRealtimeList).toHaveBeenCalledWith(
+    expect(useDirectoryList).toHaveBeenCalledWith(
       expect.objectContaining({
         path: "crowfundings",
         action: fetchCrowfundings,

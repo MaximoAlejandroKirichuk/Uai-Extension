@@ -3,6 +3,10 @@
 
 # Local AI/tooling cache
 .atl/
+.claude/
+
+# Documents written for the backend team, kept out of the repo
+docs/
 
 # Logs
 logs

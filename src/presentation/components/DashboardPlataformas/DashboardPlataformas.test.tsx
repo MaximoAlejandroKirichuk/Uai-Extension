@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DashboardPlataformas } from "./DashboardPlataformas";
 import { fetchPlataformas, setError, setLoading } from "../../../store/slices/plataforma/plataforma";
-import { useRealtimeList } from "../../../hooks/useRealtimeList";
+import { useDirectoryList } from "../../../hooks/useDirectoryList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 
 const { useDeleteConfirmationMock } = vi.hoisted(() => ({
@@ -50,8 +50,8 @@ vi.mock("../../../hooks/hooks", () => ({
   useAppSelector: (selector: (state: typeof mockState) => unknown) => selector(mockState),
 }));
 
-vi.mock("../../../hooks/useRealtimeList", () => ({
-  useRealtimeList: vi.fn(),
+vi.mock("../../../hooks/useDirectoryList", () => ({
+  useDirectoryList: vi.fn(),
 }));
 
 vi.mock("../../../hooks/useDeleteConfirmation", () => ({
@@ -105,7 +105,7 @@ describe("DashboardPlataformas", () => {
   it("uses the shared realtime and delete hook contracts", () => {
     render(<DashboardPlataformas />);
 
-    expect(useRealtimeList).toHaveBeenCalledWith(
+    expect(useDirectoryList).toHaveBeenCalledWith(
       expect.objectContaining({
         path: "plataformas",
         action: fetchPlataformas,
