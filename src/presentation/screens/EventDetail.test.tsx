@@ -88,7 +88,9 @@ describe("EventDetail", () => {
     expect(screen.getByRole("heading", { name: /founder meetup/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /información general/i })).toBeInTheDocument();
     expect(screen.getAllByText(/fecha no disponible/i)).toHaveLength(2);
-    expect(screen.getByText(/fuente: fuente no disponible/i)).toBeInTheDocument();
+    expect(screen.getByText("Fuente")).toBeInTheDocument();
+    expect(screen.getByText("Fuente no disponible")).toBeInTheDocument();
+    expect(screen.queryByText(/fuente: /i)).not.toBeInTheDocument();
     expect(screen.queryByText("66f000000000000000000001")).not.toBeInTheDocument();
     expect(screen.getByText(/entrepreneurship/i)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /create|edit|delete|approve/i })).not.toBeInTheDocument();
@@ -126,7 +128,9 @@ describe("EventDetail", () => {
     renderDetail();
 
     expect(screen.getByRole("heading", { name: /enlaces relacionados/i })).toBeInTheDocument();
-    expect(screen.getByText(/fuente: endeavor/i)).toBeInTheDocument();
+    expect(screen.getByText("Fuente")).toBeInTheDocument();
+    expect(screen.getByText("Endeavor")).toBeInTheDocument();
+    expect(screen.queryByText(/fuente: /i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /página del evento/i })).toHaveAttribute(
       "href",
       "https://www.endeavor.org.ar/eventos/experiencia-endeavor-noa-4/"

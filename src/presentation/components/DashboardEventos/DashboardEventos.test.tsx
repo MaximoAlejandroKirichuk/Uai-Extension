@@ -82,7 +82,9 @@ describe("DashboardEventos", () => {
     expect(screen.getByText(/^Disponible$/i)).toBeInTheDocument();
     expect(screen.getByText("1 evento")).toBeInTheDocument();
     expect(screen.getByText(/fecha no disponible/i)).toBeInTheDocument();
-    expect(screen.getByText(/fuente: fuente no disponible/i)).toBeInTheDocument();
+    expect(screen.getByText("Fuente")).toBeInTheDocument();
+    expect(screen.getByText("Fuente no disponible")).toBeInTheDocument();
+    expect(screen.queryByText(/fuente: /i)).not.toBeInTheDocument();
     expect(screen.queryByText("66f000000000000000000001")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /ver detalle/i })).toHaveAttribute(
       "href",
@@ -123,7 +125,9 @@ describe("DashboardEventos", () => {
 
     renderDashboard();
 
-    expect(screen.getByText(/fuente: endeavor/i)).toBeInTheDocument();
+    expect(screen.getByText("Fuente")).toBeInTheDocument();
+    expect(screen.getByText("Endeavor")).toBeInTheDocument();
+    expect(screen.queryByText(/fuente: /i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /página del evento/i })).toHaveAttribute(
       "href",
       "https://www.endeavor.org.ar/eventos/experiencia-endeavor-noa-4/"

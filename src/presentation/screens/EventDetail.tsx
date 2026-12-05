@@ -108,7 +108,7 @@ export const EventDetail = () => {
                 <MetadataCard label="Categoría">{formatValue(event.categoria)}</MetadataCard>
                 <MetadataCard label="Modalidad">{formatValue(event.modalidad)}</MetadataCard>
                 <MetadataCard label="Costo">{formatValue(event.costo_entrada)}</MetadataCard>
-                <MetadataCard label="Fuente">Fuente: {formatSourceName(event.fuente)}</MetadataCard>
+                <MetadataCard label="Fuente">{formatSourceName(event.fuente)}</MetadataCard>
               </dl>
             </section>
 

@@ -53,7 +53,7 @@ const ExternalAction = ({ href, label }: { href: string; label: string }) => (
 const SourceInfo = ({ event }: { event: ApiEvent }) => (
   <div className="min-w-0 rounded-2xl bg-[var(--color-surface)] px-3 py-2">
     <dt className="text-xs font-semibold uppercase tracking-wide text-[color:var(--color-text-muted)]">Fuente</dt>
-    <dd className="mt-1 truncate text-sm font-medium text-[color:var(--color-text)]">Fuente: {formatSourceName(event)}</dd>
+    <dd className="mt-1 truncate text-sm font-medium text-[color:var(--color-text)]">{formatSourceName(event)}</dd>
   </div>
 );
 
