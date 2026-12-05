@@ -9,9 +9,9 @@ import {
 } from "../../../store/slices/incubadoras/incubadorasSlice";
 import { useRealtimeList } from "../../../hooks/useRealtimeList";
 import {
+  CardGridSkeleton,
   EmptyState,
   ErrorState,
-  LoadingState,
   RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
@@ -139,7 +139,7 @@ export const DashboardIncubadoras = () => {
 
         <div className="mt-6">
           {loading ? (
-            <LoadingState />
+            <CardGridSkeleton />
           ) : error ? (
             <ErrorState
               title="No se pudieron cargar las incubadoras"

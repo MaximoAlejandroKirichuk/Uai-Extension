@@ -5,6 +5,7 @@ export { SectionHeader } from "./SectionHeader";
 export { CARD_GRID_CLASS } from "./cardGrid";
 export { RecordCountChip } from "./RecordCountChip";
 export { EmptyState, ErrorState, LoadingState } from "./AsyncStates";
+export { CardGridSkeleton } from "./CardGridSkeleton";
 export {
   CardDescription,
   DashboardItemCard,

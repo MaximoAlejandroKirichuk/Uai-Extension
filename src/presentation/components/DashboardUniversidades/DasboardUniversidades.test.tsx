@@ -143,7 +143,17 @@ describe("DashboardUniversidades", () => {
 
     render(<DashboardUniversidades />);
 
-    expect(screen.getByRole("heading", { name: /cargando contenido/i })).toBeInTheDocument();
+    expect(screen.getByText(/cargando registros/i)).toBeInTheDocument();
+  });
+
+  it("keeps the filters usable while the records load", () => {
+    mockState.universidades.loading = true;
+    mockState.universidades.universidades = [];
+
+    render(<DashboardUniversidades />);
+
+    expect(screen.getByLabelText(/buscar por nombre/i)).toBeEnabled();
+    expect(screen.getByLabelText(/filtro por red/i)).toBeEnabled();
   });
 
   it("renders the empty state when there are no records", () => {

@@ -3,12 +3,19 @@ import type { ReactNode } from "react";
 import { useEvents } from "../../../hooks/useEvents";
 import type { ApiEvent } from "../../../core/entities/eventoEndeavor.entity";
 import {
+  CardGridSkeleton,
   EmptyState,
   ErrorState,
-  LoadingState,
   RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
+
+/**
+ * Events keep their own columns: each card carries a metadata table and two
+ * link rows, so it needs more width than a record card on the shared grid.
+ */
+const EVENT_GRID_CLASS =
+  "grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4";
 
 const formatValue = (value: string | null | undefined) => value || "No disponible";
 
@@ -113,7 +120,7 @@ export const DashboardEventos = () => {
       />
 
       {loading ? (
-        <LoadingState />
+        <CardGridSkeleton gridClass={EVENT_GRID_CLASS} label="Cargando eventos" />
       ) : error ? (
         <ErrorState
           title="No se pudieron cargar los eventos"
@@ -125,7 +132,7 @@ export const DashboardEventos = () => {
           description="Todavía no hay eventos disponibles para consultar."
         />
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className={EVENT_GRID_CLASS}>
           {events.map((event) => (
             <EventCard event={event} key={event.id} />
           ))}

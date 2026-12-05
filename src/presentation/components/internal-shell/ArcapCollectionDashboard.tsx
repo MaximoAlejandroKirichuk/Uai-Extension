@@ -2,7 +2,8 @@ import { useMemo, useState, type ReactNode } from "react";
 import type { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import type { ArcapTraceable } from "../../../core/entities/arcap.entity";
 import { useRealtimeList } from "../../../hooks/useRealtimeList";
-import { EmptyState, ErrorState, LoadingState } from "./AsyncStates";
+import { EmptyState, ErrorState } from "./AsyncStates";
+import { CardGridSkeleton } from "./CardGridSkeleton";
 import { CARD_GRID_CLASS } from "./cardGrid";
 import { RecordCountChip } from "./RecordCountChip";
 import { SectionHeader } from "./SectionHeader";
@@ -106,7 +107,7 @@ export const ArcapCollectionDashboard = <T extends ArcapRecord>({
 
         <div className="mt-6">
           {loading ? (
-            <LoadingState />
+            <CardGridSkeleton />
           ) : error ? (
             <ErrorState
               title="No se pudieron cargar los registros"

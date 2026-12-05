@@ -12,9 +12,9 @@ import { useRealtimeList } from "../../../hooks/useRealtimeList";
 import { useDeleteConfirmation } from "../../../hooks/useDeleteConfirmation";
 import {
   CARD_GRID_CLASS,
+  CardGridSkeleton,
   EmptyState,
   ErrorState,
-  LoadingState,
   RecordCountChip,
   SectionHeader,
 } from "../internal-shell";
@@ -96,7 +96,7 @@ export const DashboardCrowfunding = ({ canWrite = true }: DashboardCrowfundingPr
 
         <div className="mt-6">
           {loading ? (
-            <LoadingState />
+            <CardGridSkeleton />
           ) : error ? (
             <ErrorState
               title="No se pudieron cargar los proyectos"

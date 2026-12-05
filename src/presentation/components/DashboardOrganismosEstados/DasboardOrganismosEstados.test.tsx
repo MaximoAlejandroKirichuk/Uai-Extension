@@ -135,7 +135,7 @@ describe("DashboardOrganismos", () => {
 
     render(<DashboardOrganismos />);
 
-    expect(screen.getByRole("heading", { name: /cargando contenido/i })).toBeInTheDocument();
+    expect(screen.getByText(/cargando registros/i)).toBeInTheDocument();
   });
 
   it("renders the empty state when there are no records", () => {
