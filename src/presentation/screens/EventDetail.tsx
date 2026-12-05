@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useEventDetail } from "../../hooks/useEventDetail";
 import { EmptyState, ErrorState, InternalPortalShell, LoadingState } from "../components/internal-shell";
 import { EVENTS_MODULE_SLUG, buildHomeModulePath } from "./homeModuleRoutes";
+import { formatApiDate } from "../utils/date";
 
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
@@ -43,16 +44,6 @@ const MetadataCard = ({ label, children }: { label: string; children: ReactNode 
     <dd className="mt-2 break-words text-sm font-medium text-[color:var(--color-text)]">{children}</dd>
   </div>
 );
-
-const formatDate = (value: string | null) => {
-  if (!value) {
-    return "Fecha no disponible";
-  }
-
-  return new Intl.DateTimeFormat("es-AR", {
-    dateStyle: "medium",
-  }).format(new Date(value));
-};
 
 export const EventDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -111,13 +102,13 @@ export const EventDetail = () => {
                 </p>
               </div>
               <dl className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <MetadataCard label="Fecha de inicio">{formatDate(event.fecha_inicio)}</MetadataCard>
-                <MetadataCard label="Fecha de finalización">{formatDate(event.fecha_fin)}</MetadataCard>
+                <MetadataCard label="Fecha de inicio">{formatApiDate(event.fecha_inicio)}</MetadataCard>
+                <MetadataCard label="Fecha de finalización">{formatApiDate(event.fecha_fin)}</MetadataCard>
                 <MetadataCard label="Ubicación">{formatValue(event.ubicacion)}</MetadataCard>
                 <MetadataCard label="Categoría">{formatValue(event.categoria)}</MetadataCard>
                 <MetadataCard label="Modalidad">{formatValue(event.modalidad)}</MetadataCard>
                 <MetadataCard label="Costo">{formatValue(event.costo_entrada)}</MetadataCard>
-                <MetadataCard label="Fuente">Fuente: {formatSourceName(event.fuente)}</MetadataCard>
+                <MetadataCard label="Fuente">{formatSourceName(event.fuente)}</MetadataCard>
               </dl>
             </section>
 

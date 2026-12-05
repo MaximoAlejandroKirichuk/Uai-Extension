@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { useEvents } from "../../../hooks/useEvents";
 import type { ApiEvent } from "../../../core/entities/eventoEndeavor.entity";
+import { formatApiDate } from "../../utils/date";
 import {
   CardGridSkeleton,
   EmptyState,
@@ -52,7 +53,7 @@ const ExternalAction = ({ href, label }: { href: string; label: string }) => (
 const SourceInfo = ({ event }: { event: ApiEvent }) => (
   <div className="min-w-0 rounded-2xl bg-[var(--color-surface)] px-3 py-2">
     <dt className="text-xs font-semibold uppercase tracking-wide text-[color:var(--color-text-muted)]">Fuente</dt>
-    <dd className="mt-1 truncate text-sm font-medium text-[color:var(--color-text)]">Fuente: {formatSourceName(event)}</dd>
+    <dd className="mt-1 truncate text-sm font-medium text-[color:var(--color-text)]">{formatSourceName(event)}</dd>
   </div>
 );
 
@@ -62,16 +63,6 @@ const MetadataItem = ({ label, children }: { label: string; children: ReactNode 
     <dd className="mt-1 truncate text-sm font-medium text-[color:var(--color-text)]">{children}</dd>
   </div>
 );
-
-const formatDate = (value: string | null) => {
-  if (!value) {
-    return "Fecha no disponible";
-  }
-
-  return new Intl.DateTimeFormat("es-AR", {
-    dateStyle: "medium",
-  }).format(new Date(value));
-};
 
 const EventCard = ({ event }: { event: ApiEvent }) => (
   <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -86,7 +77,7 @@ const EventCard = ({ event }: { event: ApiEvent }) => (
       </div>
 
       <dl className="grid min-w-0 gap-3 text-sm sm:grid-cols-2">
-        <MetadataItem label="Fecha">{formatDate(event.fecha_inicio)}</MetadataItem>
+        <MetadataItem label="Fecha">{formatApiDate(event.fecha_inicio)}</MetadataItem>
         <SourceInfo event={event} />
         <MetadataItem label="Modalidad">{formatValue(event.modalidad)}</MetadataItem>
       </dl>
