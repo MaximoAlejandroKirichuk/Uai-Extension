@@ -107,6 +107,25 @@ describe("DeleteIconButton", () => {
   });
 });
 
+describe("DashboardItemCard footer", () => {
+  it("keeps the footer links a thumb-width apart", () => {
+    render(
+      <DashboardItemCard
+        title="Registro"
+        deleteLabel="Eliminar registro"
+        onDelete={vi.fn()}
+        footer={<a href="https://example.org">Sitio web</a>}
+      >
+        <p>Existing data</p>
+      </DashboardItemCard>
+    );
+
+    const footer = screen.getByRole("link", { name: "Sitio web" }).parentElement as HTMLElement;
+    expect(footer.className).toContain("gap-3");
+    expect(footer.className).not.toContain("gap-2");
+  });
+});
+
 describe("DashboardItemCard body height", () => {
   it("caps the body and offers to expand it when the content does not fit", async () => {
     const user = userEvent.setup();

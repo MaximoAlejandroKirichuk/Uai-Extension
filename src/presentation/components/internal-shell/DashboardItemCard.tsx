@@ -189,7 +189,9 @@ export const DashboardItemCard = ({
         </button>
       ) : null}
 
-      {footer ? <div className="mt-auto flex flex-wrap gap-2 pt-4">{footer}</div> : null}
+      {/* Twelve pixels between two 44px targets, so a thumb landing between
+          two links hits the gap rather than the wrong one. */}
+      {footer ? <div className="mt-auto flex flex-wrap gap-3 pt-4">{footer}</div> : null}
     </article>
   );
 };
