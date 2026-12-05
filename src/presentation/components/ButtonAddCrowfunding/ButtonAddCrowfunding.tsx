@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../ButtonAdd/ButtonAdd.css";
+import { FloatingAddButton } from "../ButtonAdd/FloatingAddButton";
 import { Crowfunding } from "../../../core/entities/crowfunding.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
@@ -76,14 +76,7 @@ export const ButtonAddCrowfunding = ({ canWrite = true }: ButtonAddCrowfundingPr
 
   return (
     <>
-      <button
-        type="button"
-        className="floating-button"
-        onClick={handleOpen}
-        aria-label="Agregar crowdfunding"
-      >
-        +
-      </button>
+      <FloatingAddButton label="Agregar crowdfunding" onClick={handleOpen} />
       <ModalForm
         title="Agregar nuevo crowdfunding"
         isOpen={isOpen}

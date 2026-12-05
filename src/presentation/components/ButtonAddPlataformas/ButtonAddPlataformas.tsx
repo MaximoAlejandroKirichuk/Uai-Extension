@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../ButtonAdd/ButtonAdd.css";
+import { FloatingAddButton } from "../ButtonAdd/FloatingAddButton";
 import { Plataforma } from "../../../core/entities/plataformas.entity";
 import { useModalForm } from "../../../hooks/useModalForm";
 import { ModalForm } from "../ModalForm/ModalForm";
@@ -84,14 +84,7 @@ export const ButtonAddPlataformas = ({ canWrite = true }: ButtonAddPlataformasPr
 
   return (
     <>
-      <button
-        type="button"
-        className="floating-button"
-        onClick={handleOpen}
-        aria-label="Agregar plataforma"
-      >
-        +
-      </button>
+      <FloatingAddButton label="Agregar plataforma" onClick={handleOpen} />
       <ModalForm
         title="Agregar nueva Plataforma"
         isOpen={isOpen}
