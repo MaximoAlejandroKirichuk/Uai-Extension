@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { useEvents } from "../../../hooks/useEvents";
 import type { ApiEvent } from "../../../core/entities/eventoEndeavor.entity";
+import { formatApiDate } from "../../utils/date";
 import {
   CardGridSkeleton,
   EmptyState,
@@ -63,16 +64,6 @@ const MetadataItem = ({ label, children }: { label: string; children: ReactNode 
   </div>
 );
 
-const formatDate = (value: string | null) => {
-  if (!value) {
-    return "Fecha no disponible";
-  }
-
-  return new Intl.DateTimeFormat("es-AR", {
-    dateStyle: "medium",
-  }).format(new Date(value));
-};
-
 const EventCard = ({ event }: { event: ApiEvent }) => (
   <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-[color:var(--color-border)] bg-[var(--color-surface-elevated)] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
     <div className="flex flex-1 flex-col gap-5 p-5">
@@ -86,7 +77,7 @@ const EventCard = ({ event }: { event: ApiEvent }) => (
       </div>
 
       <dl className="grid min-w-0 gap-3 text-sm sm:grid-cols-2">
-        <MetadataItem label="Fecha">{formatDate(event.fecha_inicio)}</MetadataItem>
+        <MetadataItem label="Fecha">{formatApiDate(event.fecha_inicio)}</MetadataItem>
         <SourceInfo event={event} />
         <MetadataItem label="Modalidad">{formatValue(event.modalidad)}</MetadataItem>
       </dl>
